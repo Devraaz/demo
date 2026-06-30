@@ -1,0 +1,1446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Treasure Hunt Career Academy | Unlock Your Success</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Hind:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- AOS CSS -->
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+<style>
+    :root {
+        --primary-blue: #0d47a1;
+        --primary-orange: #ff6f00;
+        --primary-gold: #ffc107;
+        --gradient-main: linear-gradient(135deg, #0d47a1 0%, #1976d2 35%, #ff6f00 100%);
+        --gradient-gold: linear-gradient(135deg, #ff9800 0%, #ffc107 100%);
+    }
+    
+    * {
+        scroll-behavior: auto; 
+    }
+    
+    html.lenis {
+        height: auto;
+    }
+    
+    .lenis.lenis-smooth {
+        scroll-behavior: auto;
+    }
+    
+    body {
+        font-family: 'Poppins', sans-serif;
+        overflow-x: hidden;
+    }
+    
+    .hindi {
+        font-family: 'Hind', sans-serif;
+    }
+    
+    .gradient-text {
+        background: var(--gradient-main);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .gradient-bg {
+        background: var(--gradient-main);
+    }
+    
+    .gold-gradient {
+        background: var(--gradient-gold);
+    }
+    
+    .glass {
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .card-hover {
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+    
+    .card-hover:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 20px 40px rgba(13, 71, 161, 0.15);
+    }
+    
+    .btn-animate {
+        position: relative;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        z-index: 1;
+    }
+    
+    .btn-animate:before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+        transition: left 0.5s;
+        z-index: -1;
+    }
+    
+    .btn-animate:hover:before {
+        left: 100%;
+    }
+    
+    .btn-animate:active {
+        transform: scale(0.97);
+    }
+    
+    .nav-link {
+        position: relative;
+    }
+    
+    .nav-link:after {
+        content: '';
+        position: absolute;
+        width: 0;
+        height: 2px;
+        bottom: -4px;
+        left: 50%;
+        background: var(--primary-orange);
+        transition: all 0.3s ease;
+        transform: translateX(-50%);
+    }
+    
+    .nav-link:hover:after, .nav-link.active:after {
+        width: 100%;
+    }
+    
+    .hero-overlay {
+        background: linear-gradient(135deg, rgba(13, 71, 161, 0.9) 0%, rgba(25, 118, 210, 0.85) 40%, rgba(255, 111, 0, 0.8) 100%);
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+    }
+    
+    .float-animation {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    .course-tab {
+        transition: all 0.3s ease;
+    }
+    
+    .course-tab.active {
+        background: var(--gradient-main);
+        color: white;
+        transform: scale(1.05);
+    }
+    
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.3s ease;
+    }
+    
+    .accordion-content.active {
+        max-height: 500px;
+    }
+    
+    .modal {
+        display: none;
+        backdrop-filter: blur(5px);
+    }
+    
+    .modal.active {
+        display: flex;
+    }
+    
+    .stat-number {
+        font-variant-numeric: tabular-nums;
+    }
+    
+    .progress-bar {
+        height: 6px;
+        background: #e5e7eb;
+        border-radius: 3px;
+        overflow: hidden;
+    }
+    
+    .progress-fill {
+        height: 100%;
+        background: var(--gradient-main);
+        width: 0%;
+        transition: width 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+    }
+    
+    .feature-icon {
+        transition: all 0.3s ease;
+    }
+    
+    .feature-card:hover .feature-icon {
+        transform: scale(1.15) rotate(5deg);
+    }
+    
+    .testimonial-card {
+        transition: all 0.3s ease;
+    }
+    
+    .testimonial-card:hover {
+        transform: translateY(-5px);
+    }
+    
+    @media (max-width: 390px) {
+        .hero h1 {
+            font-size: 1.75rem;
+            line-height: 1.2;
+        }
+        .container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+    }
+    
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+    <!-- Preload Images -->
+    <img id="heroBanner" src="container://hero_banner.jpg" hidden alt="">
+    <img id="logoImg" src="container://logo.png" hidden alt="">
+    
+    <!-- Header -->
+    <header class="fixed w-full top-0 z-50 transition-all duration-300" id="header">
+        <nav class="bg-white/95 backdrop-blur-md shadow-md">
+            <div class="container mx-auto px-4 lg:px-8">
+                <div class="flex justify-between items-center py-3 lg:py-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-12 h-12 lg:w-14 lg:h-14 rounded-full gradient-bg flex items-center justify-center shadow-lg">
+                            <i class="fas fa-graduation-cap text-white text-xl lg:text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-lg lg:text-xl font-bold gradient-text leading-tight">Treasure Hunt</h2>
+                            <p class="text-xs text-gray-600">Career Academy</p>
+                        </div>
+                    </div>
+                    
+                    <div class="hidden lg:flex items-center space-x-8">
+                        <a href="#home" class="nav-link font-medium text-gray-700 hover:text-orange-600">Home</a>
+                        <a href="#about" class="nav-link font-medium text-gray-700 hover:text-orange-600">About</a>
+                        <a href="#courses" class="nav-link font-medium text-gray-700 hover:text-orange-600">Courses</a>
+                        <a href="#faculty" class="nav-link font-medium text-gray-700 hover:text-orange-600">Faculty</a>
+                        <a href="#results" class="nav-link font-medium text-gray-700 hover:text-orange-600">Results</a>
+                        <a href="#contact" class="nav-link font-medium text-gray-700 hover:text-orange-600">Contact</a>
+                    </div>
+                    
+                    <div class="hidden lg:flex items-center space-x-4">
+                        <a href="tel:+919876543210" class="flex items-center space-x-2 text-sm text-gray-700 hover:text-orange-600">
+                            <i class="fas fa-phone"></i>
+                            <span>+91 98765 43210</span>
+                        </a>
+                        <button onclick="openEnrollModal()" class="btn-animate px-6 py-2.5 gradient-bg text-white rounded-full font-semibold shadow-lg hover:shadow-xl">
+                            Enroll Now
+                        </button>
+                    </div>
+                    
+                    <button id="mobileMenuBtn" class="lg:hidden text-2xl text-gray-700">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu -->
+            <div id="mobileMenu" class="hidden lg:hidden bg-white border-t">
+                <div class="container mx-auto px-4 py-4 space-y-3">
+                    <a href="#home" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">Home</a>
+                    <a href="#about" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">About</a>
+                    <a href="#courses" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">Courses</a>
+                    <a href="#faculty" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">Faculty</a>
+                    <a href="#results" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">Results</a>
+                    <a href="#contact" class="block py-2 text-gray-700 hover:text-orange-600 font-medium">Contact</a>
+                    <button onclick="openEnrollModal()" class="w-full btn-animate px-6 py-3 gradient-bg text-white rounded-full font-semibold shadow-lg">
+                        Enroll Now
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section with Parallax -->
+    <section id="home" class="relative min-h-screen flex items-center pt-20 overflow-hidden">
+        <div id="heroParallaxBg" class="absolute inset-0 z-0">
+            <div id="heroBgImage" class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=2070'); transform: scale(1.1);"></div>
+            <div class="hero-overlay absolute inset-0"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 lg:px-8 relative z-10 py-16 lg:py-24">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div data-aos="fade-right" data-aos-duration="1000" class="text-white">
+                    <div class="inline-block mb-4 px-4 py-2 glass rounded-full text-sm font-medium">
+                        <i class="fas fa-trophy text-yellow-400 mr-2"></i>
+                        #1 Coaching Institute in Jagdalpur
+                    </div>
+                    <h1 class="text-4xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                        Unlock Your Success with 
+                        <span class="text-yellow-400">Treasure Hunt</span>
+                    </h1>
+                    <p class="hindi text-xl lg:text-2xl mb-4 font-semibold">
+                        सफलता की खोज, हमारे साथ!
+                    </p>
+                    <p class="text-lg lg:text-xl mb-8 text-gray-100 leading-relaxed">
+                        Premier coaching for JEE, NEET, CUET & Foundation courses. Expert faculty, proven results, and personalized attention to help you crack your dream exam.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <button onclick="openEnrollModal()" class="btn-animate px-8 py-4 bg-white text-blue-900 rounded-full font-bold shadow-2xl hover:shadow-orange-500/50 text-lg">
+                            <i class="fas fa-rocket mr-2"></i>
+                            Start Your Journey
+                        </button>
+                        <a href="#courses" class="btn-animate px-8 py-4 glass text-white rounded-full font-bold border-2 border-white/30 hover:bg-white/10">
+                            <i class="fas fa-book-open mr-2"></i>
+                            Explore Courses
+                        </a>
+                    </div>
+                    <div class="flex flex-wrap gap-6 text-sm">
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                            <span>1000+ Selections</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                            <span>Expert Faculty</span>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <i class="fas fa-check-circle text-green-400 text-xl"></i>
+                            <span>Smart Classrooms</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200" class="hidden lg:block">
+                    <div class="float-animation">
+                        <div class="bg-white p-8 rounded-3xl shadow-2xl">
+                            <div class="text-center mb-6">
+                                <div class="inline-block p-4 rounded-full gradient-bg mb-4">
+                                    <i class="fas fa-medal text-white text-4xl"></i>
+                                </div>
+                                <h3 class="text-2xl font-bold text-gray-800 mb-2">2024 Results</h3>
+                                <p class="text-gray-600">Outstanding Performance</p>
+                            </div>
+                            <div class="space-y-4">
+                                <div class="flex justify-between items-center p-4 bg-blue-50 rounded-xl">
+                                    <span class="font-semibold text-gray-700">JEE Advanced</span>
+                                    <span class="text-2xl font-bold gradient-text">48+</span>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-orange-50 rounded-xl">
+                                    <span class="font-semibold text-gray-700">NEET Qualified</span>
+                                    <span class="text-2xl font-bold gradient-text">156+</span>
+                                </div>
+                                <div class="flex justify-between items-center p-4 bg-yellow-50 rounded-xl">
+                                    <span class="font-semibold text-gray-700">CUET 99%ile+</span>
+                                    <span class="text-2xl font-bold gradient-text">89+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-10">
+            <a href="#about" class="text-white text-3xl animate-bounce">
+                <i class="fas fa-chevron-down"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About / Why Choose Us Section -->
+    <section id="about" class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    About Treasure Hunt
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Why Choose <span class="gradient-text">Treasure Hunt</span>?
+                </h2>
+                <p class="text-lg text-gray-600 leading-relaxed">
+                    Located in the heart of Jagdalpur, we are committed to nurturing young minds and transforming aspirations into achievements through quality education and mentorship.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
+                <div class="feature-card text-center p-6 rounded-2xl bg-gradient-to-br from-blue-50 to-white border border-blue-100" data-aos="fade-up" data-aos-delay="0">
+                    <div class="feature-icon w-20 h-20 mx-auto mb-4 gradient-bg rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-users text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Expert Faculty</h3>
+                    <p class="text-gray-600">IITians, Doctors & PhD holders with 10+ years teaching experience</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-2xl bg-gradient-to-br from-orange-50 to-white border border-orange-100" data-aos="fade-up" data-aos-delay="100">
+                    <div class="feature-icon w-20 h-20 mx-auto mb-4 gold-gradient rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-book-reader text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Study Material</h3>
+                    <p class="text-gray-600">Comprehensive notes, DPPs, and NCERT+ advanced problem sets</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-2xl bg-gradient-to-br from-yellow-50 to-white border border-yellow-100" data-aos="fade-up" data-aos-delay="200">
+                    <div class="feature-icon w-20 h-20 mx-auto mb-4 gradient-bg rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-chart-line text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Regular Tests</h3>
+                    <p class="text-gray-600">All-India test series with detailed performance analytics</p>
+                </div>
+                
+                <div class="feature-card text-center p-6 rounded-2xl bg-gradient-to-br from-green-50 to-white border border-green-100" data-aos="fade-up" data-aos-delay="300">
+                    <div class="feature-icon w-20 h-20 mx-auto mb-4 gold-gradient rounded-2xl flex items-center justify-center shadow-lg">
+                        <i class="fas fa-hands-helping text-white text-3xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-gray-800">Doubt Support</h3>
+                    <p class="text-gray-600">1-on-1 doubt sessions and 24/7 online doubt portal</p>
+                </div>
+            </div>
+            
+            <!-- Stats with GSAP Progress -->
+            <div id="statsSection" class="gradient-bg rounded-3xl p-8 lg:p-12 shadow-2xl" data-aos="zoom-in">
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
+                    <div>
+                        <div class="text-4xl lg:text-5xl font-extrabold mb-2 stat-number" data-count="15">0</div>
+                        <p class="text-lg font-medium opacity-90">Years Experience</p>
+                        <div class="progress-bar mt-3 bg-white/20">
+                            <div class="progress-fill" data-progress="90"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-4xl lg:text-5xl font-extrabold mb-2 stat-number" data-count="1000">0</div>
+                        <p class="text-lg font-medium opacity-90">Students Selected</p>
+                        <div class="progress-bar mt-3 bg-white/20">
+                            <div class="progress-fill" data-progress="95"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-4xl lg:text-5xl font-extrabold mb-2 stat-number" data-count="50">0</div>
+                        <p class="text-lg font-medium opacity-90">Expert Teachers</p>
+                        <div class="progress-bar mt-3 bg-white/20">
+                            <div class="progress-fill" data-progress="85"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="text-4xl lg:text-5xl font-extrabold mb-2 stat-number" data-count="98">0</div>
+                        <p class="text-lg font-medium opacity-90">Success Rate %</p>
+                        <div class="progress-bar mt-3 bg-white/20">
+                            <div class="progress-fill" data-progress="98"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Section -->
+    <section id="courses" class="py-16 lg:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-12" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    Our Programs
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Courses We <span class="gradient-text">Offer</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Comprehensive coaching programs designed for Class 8-12 & Droppers targeting JEE, NEET, CUET and Foundation
+                </p>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-3 mb-12" data-aos="fade-up" data-aos-delay="100">
+                <button class="course-tab active px-6 py-3 rounded-full font-semibold bg-white shadow-md" data-course="jee">
+                    <i class="fas fa-atom mr-2"></i>JEE Main/Advanced
+                </button>
+                <button class="course-tab px-6 py-3 rounded-full font-semibold bg-white shadow-md" data-course="neet">
+                    <i class="fas fa-stethoscope mr-2"></i>NEET UG
+                </button>
+                <button class="course-tab px-6 py-3 rounded-full font-semibold bg-white shadow-md" data-course="cuet">
+                    <i class="fas fa-university mr-2"></i>CUET
+                </button>
+                <button class="course-tab px-6 py-3 rounded-full font-semibold bg-white shadow-md" data-course="foundation">
+                    <i class="fas fa-seedling mr-2"></i>Foundation 8-10
+                </button>
+            </div>
+            
+            <div id="courseContent" class="max-w-6xl mx-auto">
+                <!-- JEE Content -->
+                <div class="course-panel" data-panel="jee" data-aos="fade-up">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-blue-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">JEE Main + Advanced</h3>
+                                    <p class="text-sm text-gray-500">Class 11, 12 & Droppers</p>
+                                </div>
+                                <span class="px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">2 Years</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Physics, Chemistry, Mathematics</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>500+ Hours Classroom Teaching</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Weekly Tests + All India Test Series</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>IIT-JEE Previous Year Papers</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('JEE')" class="btn-animate w-full py-3 gradient-bg text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                        
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-orange-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">JEE Crash Course</h3>
+                                    <p class="text-sm text-gray-500">Class 12 & Droppers</p>
+                                </div>
+                                <span class="px-4 py-2 bg-orange-100 text-orange-700 rounded-full text-sm font-semibold">6 Months</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Complete Syllabus Revision</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Daily Practice Problems</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Mock Test Series (25+ Tests)</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Rank Booster Program</span>
+                                </div>
+                            <button onclick="openEnrollModal('JEE Crash')" class="btn-animate w-full py-3 gold-gradient text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- NEET Content -->
+                <div class="course-panel hidden" data-panel="neet">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-green-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">NEET UG Program</h3>
+                                    <p class="text-sm text-gray-500">Class 11, 12 & Droppers</p>
+                                </div>
+                                <span class="px-4 py-2 bg-green-100 text-green-700 rounded-full text-sm font-semibold">2 Years</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Physics, Chemistry, Biology</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>NCERT + Advanced Concepts</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>NEET Pattern Test Series</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Bio Visual Learning Labs</span>
+                                </div>
+                            <button onclick="openEnrollModal('NEET')" class="btn-animate w-full py-3 gradient-bg text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                        
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-teal-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">NEET Repeater Batch</h3>
+                                    <p class="text-sm text-gray-500">Droppers Only</p>
+                                </div>
+                                <span class="px-4 py-2 bg-teal-100 text-teal-700 rounded-full text-sm font-semibold">1 Year</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Intensive Target Batch</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Doubt Clearing Sessions</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>40+ Full Syllabus Tests</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Personal Mentorship</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('NEET Repeater')" class="btn-animate w-full py-3 gold-gradient text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- CUET Content -->
+                <div class="course-panel hidden" data-panel="cuet">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-purple-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">CUET UG Complete</h3>
+                                    <p class="text-sm text-gray-500">Class 12 Students</p>
+                                </div>
+                                <span class="px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">6 Months</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Domain Subjects + Languages</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>General Test Preparation</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Mock Tests (University Specific)</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>DU, BHU, JNU Focus</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('CUET')" class="btn-animate w-full py-3 gradient-bg text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                        
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-pink-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">CUET Language + GT</h3>
+                                    <p class="text-sm text-gray-500">Class 12 Students</p>
+                                </div>
+                                <span class="px-4 py-2 bg-pink-100 text-pink-700 rounded-full text-sm font-semibold">3 Months</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>English / Hindi Language</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>General Test Mastery</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Logical & Quantitative Reasoning</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Current Affairs Section</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('CUET Language')" class="btn-animate w-full py-3 gold-gradient text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Foundation Content -->
+                <div class="course-panel hidden" data-panel="foundation">
+                    <div class="grid lg:grid-cols-2 gap-8">
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-indigo-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Foundation 8-10</h3>
+                                    <p class="text-sm text-gray-500">Class 8, 9, 10</p>
+                                </div>
+                                <span class="px-4 py-2 bg-indigo-100 text-indigo-700 rounded-full text-sm font-semibold">Yearly</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>School + Competitive Prep</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>NTSE, Olympiads Training</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Strong Conceptual Base</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Mental Ability Development</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('Foundation')" class="btn-animate w-full py-3 gradient-bg text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                        
+                        <div class="card-hover bg-white rounded-2xl shadow-xl p-8 border-t-4 border-cyan-600">
+                            <div class="flex items-start justify-between mb-4">
+                                <div>
+                                    <h3 class="text-2xl font-bold text-gray-800 mb-2">Pre-Foundation</h3>
+                                    <p class="text-sm text-gray-500">Class 6, 7</p>
+                                </div>
+                                <span class="px-4 py-2 bg-cyan-100 text-cyan-700 rounded-full text-sm font-semibold">Yearly</span>
+                            </div>
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Mathematics & Science Focus</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Vedic Math & Logical Reasoning</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Interactive Learning Methods</span>
+                                </div>
+                                <div class="flex items-center text-gray-700">
+                                    <i class="fas fa-check-circle text-green-500 mr-3"></i>
+                                    <span>Olympiad Preparation</span>
+                                </div>
+                            </div>
+                            <button onclick="openEnrollModal('Pre-Foundation')" class="btn-animate w-full py-3 gold-gradient text-white rounded-xl font-semibold shadow-lg">
+                                Get Details
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Faculty Section -->
+    <section id="faculty" class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    Our Mentors
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Meet Our <span class="gradient-text">Expert Faculty</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Learn from IITians, Doctors, and experienced educators dedicated to your success
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="h-64 bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Rajesh Kumar</h3>
+                        <p class="text-blue-600 font-semibold mb-3">Physics Faculty | IIT Delhi</p>
+                        <p class="text-gray-600 text-sm mb-4">15+ years experience in JEE coaching. Specializes in Mechanics & Electromagnetism.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-award text-yellow-500 mr-2"></i>
+                            <span>500+ JEE Selections Guided</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="h-64 bg-gradient-to-br from-green-500 to-green-700 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Dr. Priya Sharma</h3>
+                        <p class="text-green-600 font-semibold mb-3">Biology Faculty | MBBS, AIIMS</p>
+                        <p class="text-gray-600 text-sm mb-4">NEET expert with 12+ years. Author of multiple Biology reference books.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-award text-yellow-500 mr-2"></i>
+                            <span>300+ NEET Qualifiers</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="card-hover bg-white rounded-2xl shadow-lg overflow-hidden" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="h-64 bg-gradient-to-br from-orange-500 to-orange-700 flex items-center justify-center">
+                        <i class="fas fa-user-tie text-white text-8xl opacity-50"></i>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-gray-800 mb-1">Prof. Amit Patel</h3>
+                        <p class="text-orange-600 font-semibold mb-3">Mathematics | IIT Bombay</p>
+                        <p class="text-gray-600 text-sm mb-4">JEE Advanced specialist with innovative problem-solving techniques.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-award text-yellow-500 mr-2"></i>
+                            <span>AIR 1 Mentor (2022)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results/Testimonials Section -->
+    <section id="results" class="py-16 sm:py-24 bg-white">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    Success Stories
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Our <span class="gradient-text">Toppers Speak</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Hear from students who achieved their dreams with Treasure Hunt Career Academy
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gradient-to-br from-blue-50 to-white p-8 rounded-2xl shadow-lg card-hover " data-aos="fade-up" data-aos-delay="0">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl">AS</div>
+                        <div>
+                            <h4 class="font-bold">Aditya Sharma</h4>
+                            <p class="text-sm text-gray-600">JEE Advanced AIR 342</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic">"The faculty here is exceptional. Personal attention and doubt sessions helped me crack JEE. Best coaching in Jagdalpur!"</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-orange-50 to-white p-8 rounded-2xl shadow-lg card-hover " data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 gold-gradient rounded-full flex items-center justify-center text-white font-bold text-xl">PK</div>
+                        <div>
+                            <h4 class="font-bold">Priya Kumari</h4>
+                            <p class="text-sm text-gray-600">NEET AIR 1245</p>
+                        </div>
+                    </div>
+                    <div class="text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic">"Regular tests and detailed analysis improved my weak areas. Got admission in top medical college. Thank you THCA!"</p>
+                </div>
+                
+                <div class="bg-gradient-to-br from-green-50 to-white p-8 rounded-2xl shadow-lg card-hover " data-aos="fade-up" data-aos-delay="20">
+                    <div class="flex items-center gap-4 mb-4">
+                        <div class="w-14 h-14 gradient-bg rounded-full flex items-center justify-center text-white font-bold text-xl">RK</div>
+                        <div>
+                            <h4 class="font-bold">Rahul Kashyap</h4>
+                            <p class="text-sm text-gray-600">JEE Main 99.2%ile</p>
+                        </div>
+                    <div class="text-yellow-400 mb-3">
+                        <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                    </div>
+                    <p class="text-gray-700 italic">"Study material and teaching methodology is top-notch. Scholarship helped me continue my studies. Highly recommended!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQs Section -->
+    <section class="py-16 lg:py-24 bg-white">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    Have Questions?
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Frequently Asked <span class="gradient-text">Questions</span>
+                </h2>
+            </div>
+            
+            <div class="max-w-4xl mx-auto space-y-4">
+                <div class="accordion-item bg-gray-50 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="0">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-semibold text-gray-800 hover:bg-gray-100 transition">
+                        <span>What are the batch timings for JEE/NEET?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-6 text-gray-600">
+                            We offer flexible batch timings: Morning (7-10 AM), Evening (4-7 PM), and Weekend batches. Special batches for school-going students and droppers are available. Contact us for detailed schedules.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-gray-50 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="50">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-semibold text-gray-800 hover:bg-gray-100 transition">
+                        <span>Do you provide study material and test series?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-6 text-gray-600">
+                            Yes! All students receive comprehensive study material, DPPs, NCERT solutions, and previous year papers. We also provide access to our All-India Test Series with detailed performance analysis.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-gray-50 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-semibold text-gray-800 hover:bg-gray-100 transition">
+                        <span>Is there a scholarship or fee concession available?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-6 text-gray-600">
+                            We offer merit-based scholarships through our THCAT (Treasure Hunt Career Aptitude Test). Up to 90% fee waiver available for top performers. We also have special concessions for economically disadvantaged students.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="accordion-item bg-gray-50 rounded-xl overflow-hidden" data-aos="fade-up" data-aos-delay="150">
+                    <button class="accordion-header w-full flex justify-between items-center p-6 text-left font-semibold text-gray-800 hover:bg-gray-100 transition">
+                        <span>Do you offer online/distance learning programs?</span>
+                        <i class="fas fa-chevron-down transition-transform"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="pb-6 text-gray-600">
+                            Yes, we have hybrid learning with live online classes, recorded lectures, digital study material, and online test series. Perfect for students who cannot attend physical classes in Jagdalpur.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 lg:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16" data-aos="fade-up">
+                <div class="inline-block px-4 py-2 gold-gradient text-white rounded-full text-sm font-semibold mb-4">
+                    Get In Touch
+                </div>
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6 text-gray-900">
+                    Visit Us in <span class="gradient-text">Jagdalpur</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Have questions? We're here to help you start your journey to success
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+                <div data-aos="fade-right">
+                    <div class="bg-white rounded-2xl shadow-xl p-8 lg:p-10">
+                        <h3 class="text-2xl font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                        <form id="contactForm" class="space-y-5">
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name *</label>
+                                <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter your name">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                                <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="+91 XXXXX XXXXX">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
+                                <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="your.email@example.com">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Interested In *</label>
+                                <select required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                                    <option value="">Select Course</option>
+                                    <option>JEE Main/Advanced</option>
+                                    <option>NEET UG</option>
+                                    <option>CUET</option>
+                                    <option>Foundation 8-10</option>
+                                    <option>Pre-Foundation 6-7</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-semibold text-gray-700 mb-2">Message</label>
+                                <textarea rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Tell us about your goals..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-animate w-full py-4 gradient-bg text-white rounded-xl font-bold shadow-lg hover:shadow-xl">
+                                <i class="fas fa-paper-plane mr-2"></i>
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                
+                <div data-aos="fade-left">
+                    <div class="space-y-6">
+                        <div class="bg-white rounded-2xl shadow-xl p-8">
+                            <div class="flex items-start space-x-4 mb-6">
+                                <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Our Campus</h4>
+                                    <p class="text-gray-600 leading-relaxed">
+                                        Treasure Hunt Career Academy<br>
+                                        Near Main Road, Civil Lines<br>
+                                        Jagdalpur, Chhattisgarh - 494001
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 mb-6">
+                                <div class="w-14 h-14 gold-gradient rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-phone text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Call Us</h4>
+                                    <a href="tel:+919876543210" class="text-gray-600 hover:text-orange-600 block">+91 98765 43210</a>
+                                    <a href="tel:+917715551234" class="text-gray-600 hover:text-orange-600 block">+91 77155 51234</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4 mb-6">
+                                <div class="w-14 h-14 gradient-bg rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-envelope text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Email Us</h4>
+                                    <a href="mailto:info@treasurehuntacademy.com" class="text-gray-600 hover:text-orange-600 block">info@treasurehuntacademy.com</a>
+                                    <a href="mailto:admissions@treasurehuntacademy.com" class="text-gray-600 hover:text-orange-600 block">admissions@treasurehuntacademy.com</a>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-start space-x-4">
+                                <div class="w-14 h-14 gold-gradient rounded-xl flex items-center justify-center flex-shrink-0">
+                                    <i class="fas fa-clock text-white text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-gray-800 mb-2">Office Hours</h4>
+                                    <p class="text-gray-600">Monday - Saturday: 7:00 AM - 8:00 PM</p>
+                                    <p class="text-gray-600">Sunday: 9:00 AM - 2:00 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl shadow-xl p-8 text-white">
+                            <h4 class="text-xl font-bold mb-4">Follow Us</h4>
+                            <p class="mb-6 opacity-90">Stay updated with latest news, tips, and results</p>
+                            <div class="flex space-x-4">
+                                <a href="#" class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
+                                    <i class="fab fa-facebook-f text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
+                                    <i class="fab fa-instagram text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
+                                    <i class="fab fa-youtube text-xl"></i>
+                                </a>
+                                <a href="#" class="w-12 h-12 bg-white/20 hover:bg-white/30 rounded-xl flex items-center justify-center transition">
+                                    <i class="fab fa-whatsapp text-xl"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-4 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-white font-bold text-lg">Treasure Hunt</h3>
+                            <p class="text-xs text-gray-400">Career Academy</p>
+                        </div>
+                    </div>
+                    <p class="text-sm leading-relaxed mb-4">
+                        Empowering students in Jagdalpur to achieve their dreams through quality education and mentorship.
+                    </p>
+                    <p class="hindi text-sm text-yellow-400 font-semibold">
+                        सफलता की खोज, हमारे साथ!
+                    </p>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#about" class="hover:text-orange-400 transition">About Us</a></li>
+                        <li><a href="#courses" class="hover:text-orange-400 transition">Our Courses</a></li>
+                        <li><a href="#faculty" class="hover:text-orange-400 transition">Faculty</a></li>
+                        <li><a href="#results" class="hover:text-orange-400 transition">Results</a></li>
+                        <li><a href="#" class="hover:text-orange-400 transition">Gallery</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Courses</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#courses" class="hover:text-orange-400 transition">JEE Main/Advanced</a></li>
+                        <li><a href="#courses" class="hover:text-orange-400 transition">NEET UG</a></li>
+                        <li><a href="#courses" class="hover:text-orange-400 transition">CUET Preparation</a></li>
+                        <li><a href="#courses" class="hover:text-orange-400 transition">Foundation 8-10</a></li>
+                        <li><a href="#courses" class="hover:text-orange-400 transition">Pre-Foundation 6-7</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-white font-bold text-lg mb-4">Contact Info</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-start space-x-3">
+                            <i class="fas fa-map-marker-alt text-orange-400 mt-1"></i>
+                            <span class="text-sm">Civil Lines, Jagdalpur<br>Chhattisgarh - 494001</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-phone text-orange-400"></i>
+                            <span class="text-sm">+91 98765 43210</span>
+                        </li>
+                        <li class="flex items-center space-x-3">
+                            <i class="fas fa-envelope text-orange-400"></i>
+                            <span class="text-sm">info@treasurehuntacademy.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 pt-8 text-center">
+                <p class="text-sm">
+                    &copy; 2024 Treasure Hunt Career Academy, Jagdalpur. All Rights Reserved. | 
+                    <a href="#" class="hover:text-orange-400">Privacy Policy</a> | 
+                    <a href="#" class="hover:text-orange-400">Terms & Conditions</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Enrollment Modal -->
+    <div id="enrollModal" class="modal fixed inset-0 z-50 items-center justify-center p-4 bg-black/50">
+        <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full max-h-[90vh] overflow-y-auto">
+            <div class="gradient-bg p-6 text-white rounded-t-3xl">
+                <div class="flex justify-between items-center">
+                    <h3 class="text-2xl font-bold">Enroll Now</h3>
+                    <button onclick="closeEnrollModal()" class="text-white hover:bg-white/20 w-10 h-10 rounded-full flex items-center justify-center transition">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+                <p class="mt-2 opacity-90">Start your journey to success today!</p>
+            </div>
+            
+            <form id="enrollForm" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Student Name *</label>
+                    <input type="text" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="Enter full name">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number *</label>
+                    <input type="tel" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="+91 XXXXX XXXXX">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address *</label>
+                    <input type="email" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition" placeholder="your.email@example.com">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Current Class *</label>
+                    <select required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                        <option value="">Select Class</option>
+                        <option>Class 8</option>
+                        <option>Class 9</option>
+                        <option>Class 10</option>
+                        <option>Class 11</option>
+                        <option>Class 12</option>
+                        <option>Dropper</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-gray-700 mb-2">Course Interested *</label>
+                    <select id="modalCourse" required class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition">
+                        <option value="">Select Course</option>
+                        <option>JEE Main/Advanced</option>
+                        <option>NEET UG</option>
+                        <option>CUET</option>
+                        <option>Foundation 8-10</option>
+                        <option>Pre-Foundation 6-7</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-animate w-full py-4 gradient-bg text-white rounded-xl font-bold shadow-lg hover:shadow-xl">
+                    <i class="fas fa-check-circle mr-2"></i>
+                    Submit Application
+                </button>
+                <p class="text-xs text-gray-500 text-center">
+                    Our counselor will contact you within 24 hours
+                </p>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Toast -->
+    <div id="toast" class="fixed bottom-8 right-8 bg-green-500 text-white px-6 py-4 rounded-xl shadow-2xl hidden items-center space-x-3 z-50">
+        <i class="fas fa-check-circle text-2xl"></i>
+        <div>
+            <p class="font-bold">Success!</p>
+            <p class="text-sm">Your application has been submitted.</p>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.29/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.4/ScrollTrigger.min.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-out-cubic',
+            once: true,
+            offset: 100
+        });
+
+        // Lenis Smooth Scroll
+        const lenis = new Lenis({
+            duration: 1.2,
+            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+            smooth: true,
+            smoothTouch: false
+        });
+
+        function raf(time) {
+            lenis.raf(time);
+            requestAnimationFrame(raf);
+        }
+        requestAnimationFrame(raf);
+
+        // Sync Lenis with ScrollTrigger
+        lenis.on('scroll', ScrollTrigger.update);
+        gsap.ticker.add((time) => {
+            lenis.raf(time * 1000);
+        });
+        gsap.ticker.lagSmoothing(0);
+
+        // GSAP ScrollTrigger Setup
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Hero Parallax Effect
+        gsap.to("#heroBgImage", {
+            yPercent: 30,
+            ease: "none",
+            scrollTrigger: {
+                trigger: "#home",
+                start: "top top",
+                end: "bottom top",
+                scrub: true
+            }
+        });
+
+        // Stats Counter Animation
+        const statsSection = document.getElementById('statsSection');
+        const statNumbers = document.querySelectorAll('.stat-number');
+        const progressFills = document.querySelectorAll('.progress-fill');
+
+        ScrollTrigger.create({
+            trigger: statsSection,
+            start: "top 80%",
+            once: true,
+            onEnter: () => {
+                // Animate numbers
+                statNumbers.forEach(stat => {
+                    const target = parseInt(stat.getAttribute('data-count'));
+                    gsap.to(stat, {
+                        innerText: target,
+                        duration: 2,
+                        snap: { innerText: 1 },
+                        ease: "power2.out",
+                        onUpdate: function() {
+                            stat.innerText = Math.ceil(stat.innerText) + (target >= 100 ? '+' : '');
+                        }
+                    });
+                });
+
+                // Animate progress bars
+                progressFills.forEach(fill => {
+                    const progress = fill.getAttribute('data-progress');
+                    gsap.to(fill, {
+                        width: progress + '%',
+                        duration: 1.5,
+                        ease: "power2.out",
+                        delay: 0.2
+                    });
+                });
+            }
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 100) {
+                header.querySelector('nav').classList.add('shadow-xl');
+            } else {
+                header.querySelector('nav').classList.remove('shadow-xl');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            const icon = mobileMenuBtn.querySelector('i');
+            icon.classList.toggle('fa-bars');
+            icon.classList.toggle('fa-times');
+        });
+
+        // Anchor Link Smooth Scroll with Lenis
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    mobileMenu.classList.add('hidden');
+                    mobileMenuBtn.querySelector('i').classList.add('fa-bars');
+                    mobileMenuBtn.querySelector('i').classList.remove('fa-times');
+                    lenis.scrollTo(target, { offset: -80, duration: 1.5 });
+                }
+            });
+        });
+
+        // Course Tabs
+        const courseTabs = document.querySelectorAll('.course-tab');
+        const coursePanels = document.querySelectorAll('.course-panel');
+        
+        courseTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const course = tab.getAttribute('data-course');
+                
+                courseTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                coursePanels.forEach(panel => {
+                    if (panel.getAttribute('data-panel') === course) {
+                        panel.classList.remove('hidden');
+                        gsap.fromTo(panel, 
+                            { opacity: 0, y: 20 },
+                            { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }
+                        );
+                    } else {
+                        panel.classList.add('hidden');
+                    }
+                });
+            });
+        });
+
+        // Accordion
+        const accordionHeaders = document.querySelectorAll('.accordion-header');
+        accordionHeaders.forEach(header => {
+            header.addEventListener('click', () => {
+                const content = header.nextElementSibling;
+                const icon = header.querySelector('i');
+                
+                // Close other accordions
+                accordionHeaders.forEach(h => {
+                    if (h !== header) {
+                        h.nextElementSibling.classList.remove('active');
+                        h.querySelector('i').style.transform = 'rotate(0deg)';
+                    }
+                });
+                
+                content.classList.toggle('active');
+                icon.style.transform = content.classList.contains('active') ? 'rotate(180deg)' : 'rotate(0deg)';
+            });
+        });
+
+        // Modal Functions
+        function openEnrollModal(course = '') {
+            const modal = document.getElementById('enrollModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            
+            if (course) {
+                document.getElementById('modalCourse').value = course;
+            }
+        }
+
+        function closeEnrollModal() {
+            const modal = document.getElementById('enrollModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+
+        document.getElementById('enrollModal').addEventListener('click', (e) => {
+            if (e.target.id === 'enrollModal') {
+                closeEnrollModal();
+            }
+        });
+
+        // Form Submissions
+        document.getElementById('enrollForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast();
+            closeEnrollModal();
+            e.target.reset();
+        });
+
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            showToast();
+            e.target.reset();
+        });
+
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            
+            gsap.fromTo(toast, 
+                { opacity: 0, y: 50 },
+                { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }
+            );
+            
+            setTimeout(() => {
+                gsap.to(toast, {
+                    opacity: 0,
+                    y: 50,
+                    duration: 0.3,
+                    ease: "power2.in",
+                    onComplete: () => {
+                        toast.classList.add('hidden');
+                        toast.classList.remove('flex');
+                    }
+                });
+            }, 3000);
+        }
+
+        // Load hero image from container
+        window.addEventListener('DOMContentLoaded', () => {
+            const heroImg = document.getElementById('heroBanner');
+            if (heroImg && heroImg.src) {
+                document.getElementById('heroBgImage').style.backgroundImage = `url('${heroImg.src}')`;
+            }
+        });
+    </script>
+<script>(function(){document.addEventListener("click",function(e){var a=e.target.closest("[data-product-id]");if(!a)return;e.preventDefault();var pid=a.getAttribute("data-product-id");if(pid)parent.postMessage({type:"ecto-artifact-link-click",productId:pid},"*")})})();</script>
+</body>
+</html>

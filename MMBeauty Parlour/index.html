@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MM Beauty Salon & Professional Academy | Jeypore's Premier Beauty Destination</title>
+<meta name="description" content="MM Beauty Salon & Professional Academy — Jeypore's most trusted beauty destination. Expert makeup, hair, skincare, nail care & professional beauty training courses.">
+<meta property="og:title" content="MM Beauty Salon & Professional Academy">
+<meta property="og:description" content="Where beauty meets expertise. Premium salon services & professional beauty courses in Jeypore.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;0,900;1,400;1,700&family=Inter:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  
+  :root {
+    --charcoal: #111111;
+    --charcoal-light: #1e1e1e;
+    --gold: #C9A84C;
+    --gold-light: #E2C97A;
+    --gold-pale: #F5E9C4;
+    --rose: #E8C5C5;
+    --cream: #FAF7F2;
+    --white: #FFFFFF;
+    --muted: #888888;
+    --text-light: #555555;
+    --surface: #F4F0EB;
+  }
+
+  html { scroll-behavior: auto; }
+  
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--charcoal);
+    color: var(--white);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  #cursor {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.15s ease;
+    mix-blend-mode: difference;
+  }
+  #cursor-follower {
+    width: 36px; height: 36px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9998;
+    transition: transform 0.4s ease, width 0.3s, height 0.3s;
+    mix-blend-mode: difference;
+  }
+
+  /* NAVBAR */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    padding: 24px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: all 0.5s ease;
+  }
+  nav.scrolled {
+    background: rgba(17,17,17,0.95);
+    backdrop-filter: blur(20px);
+    padding: 16px 60px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+  }
+  .nav-logo-icon {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    color: var(--charcoal);
+    font-size: 16px;
+    letter-spacing: -1px;
+  }
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--white);
+    text-transform: uppercase;
+    line-height: 1.3;
+  }
+  .nav-logo-text span { color: var(--gold); }
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    list-style: none;
+  }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--charcoal) !important;
+    padding: 10px 24px;
+    border-radius: 2px;
+    font-weight: 600 !important;
+    font-size: 12px !important;
+    letter-spacing: 2px !important;
+    transition: background 0.3s !important;
+  }
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* HERO */
+  #hero {
+    height: 100vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  #hero-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%; height: 100%;
+  }
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,168,76,0.08) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 80%, rgba(232,197,197,0.05) 0%, transparent 50%),
+                linear-gradient(180deg, #0a0a0a 0%, #111111 100%);
+  }
+  .hero-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    max-width: 900px;
+    padding: 0 40px;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.3s forwards;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(52px, 8vw, 100px);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    margin-bottom: 28px;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s 0.5s forwards;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: rgba(255,255,255,0.55);
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    line-height: 1.7;
+    max-width: 500px;
+    margin: 0 auto 48px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.7s forwards;
+  }
+  .hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeUp 0.8s 0.9s forwards;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--charcoal);
+    padding: 16px 36px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 2px;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-ghost {
+    color: rgba(255,255,255,0.7);
+    padding: 16px 36px;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 2px;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    opacity: 0;
+    animation: fadeUp 0.8s 1.2s forwards;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+    animation: scrollPulse 2s infinite;
+  }
+  .scroll-text {
+    font-size: 9px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--gold);
+    padding: 18px 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: 60px;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+  .marquee-dot {
+    width: 4px; height: 4px;
+    background: var(--charcoal);
+    border-radius: 50%;
+    opacity: 0.4;
+  }
+
+  /* SECTIONS COMMON */
+  section { position: relative; }
+  .section-eyebrow {
+    font-size: 10px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: block;
+    width: 30px; height: 1px;
+    background: var(--gold);
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 5vw, 64px);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -1px;
+  }
+
+  /* ABOUT */
+  #about {
+    background: var(--charcoal);
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: center;
+  }
+  .about-left .section-title { margin-bottom: 28px; }
+  .about-left .section-title em { font-style: italic; color: var(--gold); }
+  .about-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.55);
+    margin-bottom: 20px;
+  }
+  .about-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-top: 48px;
+  }
+  .stat-item { border-left: 1px solid rgba(201,168,76,0.3); padding-left: 20px; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 6px;
+  }
+  .about-right {
+    position: relative;
+  }
+  .about-image-stack {
+    position: relative;
+    height: 520px;
+  }
+  .about-img-main {
+    width: 78%;
+    height: 460px;
+    background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+  }
+  .about-img-main::after {
+    content: 'MM';
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    font-weight: 900;
+    color: rgba(201,168,76,0.1);
+  }
+  .about-img-accent {
+    width: 55%;
+    height: 220px;
+    background: linear-gradient(135deg, #C9A84C20, #C9A84C10);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    position: absolute;
+    bottom: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .about-img-accent .big-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .about-img-accent .big-label {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    text-align: center;
+  }
+
+  /* SERVICES */
+  #services {
+    background: var(--cream);
+    padding: 140px 60px;
+  }
+  #services .section-eyebrow { color: #C9A84C; }
+  #services .section-title { color: var(--charcoal); margin-bottom: 80px; }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+  }
+  .service-card {
+    background: var(--white);
+    padding: 48px 40px;
+    transition: all 0.4s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: none;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--gold), #8B6914);
+    transform: scaleY(0);
+    transform-origin: bottom;
+    transition: transform 0.4s ease;
+    z-index: 0;
+  }
+  .service-card:hover::before { transform: scaleY(1); }
+  .service-card > * { position: relative; z-index: 1; }
+  .service-card:hover .service-number,
+  .service-card:hover .service-name,
+  .service-card:hover .service-desc,
+  .service-card:hover .service-icon { color: var(--white); }
+  .service-icon {
+    font-size: 36px;
+    margin-bottom: 24px;
+    display: block;
+    color: var(--charcoal);
+    transition: color 0.4s;
+  }
+  .service-number {
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: rgba(0,0,0,0.3);
+    margin-bottom: 12px;
+    transition: color 0.4s;
+  }
+  .service-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: var(--charcoal);
+    margin-bottom: 14px;
+    font-weight: 500;
+    transition: color 0.4s;
+  }
+  .service-desc {
+    font-size: 14px;
+    line-height: 1.7;
+    color: var(--text-light);
+    transition: color 0.4s;
+  }
+
+  /* ACADEMY */
+  #academy {
+    background: #0d0d0d;
+    padding: 140px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  #academy::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .academy-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  .academy-left .section-title { margin-bottom: 24px; }
+  .academy-left .section-title em { font-style: italic; color: var(--gold); }
+  .academy-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 40px;
+  }
+  .course-list { list-style: none; }
+  .course-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .course-icon {
+    width: 36px; height: 36px;
+    background: rgba(201,168,76,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 16px;
+  }
+  .course-name {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .course-dur {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 1px;
+  }
+  .academy-right {
+    padding-top: 60px;
+  }
+  .competition-card {
+    background: linear-gradient(135deg, #1a1510, #111111);
+    border: 1px solid rgba(201,168,76,0.2);
+    border-radius: 4px;
+    padding: 48px;
+    position: relative;
+    overflow: hidden;
+  }
+  .competition-card::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(circle at center, rgba(201,168,76,0.05) 0%, transparent 50%);
+  }
+  .comp-badge {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--charcoal);
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 2px;
+    margin-bottom: 24px;
+  }
+  .comp-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 32px;
+  }
+  .comp-detail {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+  }
+  .comp-detail:last-of-type { border-bottom: none; }
+  .comp-highlight { color: var(--gold); font-weight: 600; }
+
+  /* GALLERY/INSTAGRAM */
+  #gallery {
+    background: var(--cream);
+    padding: 140px 60px;
+  }
+  #gallery .section-eyebrow { color: var(--gold); }
+  #gallery .section-title { color: var(--charcoal); margin-bottom: 16px; }
+  .gallery-sub {
+    color: var(--text-light);
+    font-size: 15px;
+    margin-bottom: 64px;
+    line-height: 1.7;
+    max-width: 500px;
+  }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 8px;
+  }
+  .gallery-item {
+    background: #ddd;
+    overflow: hidden;
+    position: relative;
+    cursor: none;
+  }
+  .gallery-item:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .gallery-placeholder {
+    width: 100%; height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+    color: rgba(0,0,0,0.15);
+    background: linear-gradient(135deg, #e8d5d5, #f0e4e4);
+  }
+  .gallery-item:nth-child(2) .gallery-placeholder { background: linear-gradient(135deg, #d5e8d5, #e4f0e4); }
+  .gallery-item:nth-child(3) .gallery-placeholder { background: linear-gradient(135deg, #d5d5e8, #e4e4f0); }
+  .gallery-item:nth-child(4) .gallery-placeholder { background: linear-gradient(135deg, #e8e8d5, #f0f0e4); }
+  .gallery-item:nth-child(5) .gallery-placeholder { background: linear-gradient(135deg, #e8d5e8, #f0e4f0); }
+  .gallery-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(17,17,17,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .gallery-item:hover .gallery-overlay { opacity: 1; }
+  .gallery-overlay-text {
+    color: var(--white);
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+  }
+  .ig-cta {
+    text-align: center;
+    margin-top: 48px;
+  }
+
+  /* YOUTUBE */
+  #youtube {
+    background: var(--charcoal);
+    padding: 140px 60px;
+  }
+  .yt-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 64px;
+  }
+  .yt-header .section-title em { font-style: italic; color: var(--gold); }
+  .yt-videos {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .yt-card {
+    position: relative;
+    cursor: none;
+  }
+  .yt-thumb {
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: linear-gradient(135deg, #222, #111);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    margin-bottom: 16px;
+  }
+  .yt-embed {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 4px;
+  }
+  .yt-title {
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 6px;
+    color: var(--white);
+  }
+  .yt-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 0.5px;
+  }
+
+  /* TESTIMONIALS */
+  #testimonials {
+    background: var(--cream);
+    padding: 140px 60px;
+  }
+  #testimonials .section-eyebrow { color: var(--gold); }
+  #testimonials .section-title { color: var(--charcoal); margin-bottom: 80px; }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .testi-card {
+    background: var(--white);
+    padding: 40px;
+    border-radius: 4px;
+    position: relative;
+  }
+  .testi-quote {
+    font-size: 40px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    line-height: 1;
+    margin-bottom: 20px;
+    opacity: 0.4;
+  }
+  .testi-text {
+    font-size: 15px;
+    line-height: 1.75;
+    color: var(--text-light);
+    margin-bottom: 28px;
+    font-style: italic;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+  }
+  .testi-name {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 4px;
+  }
+  .testi-role {
+    font-size: 12px;
+    color: rgba(0,0,0,0.35);
+    letter-spacing: 1px;
+  }
+  .testi-stars {
+    position: absolute;
+    top: 40px; right: 40px;
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  /* CONTACT */
+  #contact {
+    background: #0a0a0a;
+    padding: 140px 60px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 100px;
+    align-items: start;
+  }
+  #contact .section-title { margin-bottom: 24px; }
+  .contact-desc {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 48px;
+  }
+  .contact-info { list-style: none; }
+  .contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 20px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .ci-icon {
+    font-size: 20px;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .ci-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    margin-bottom: 4px;
+  }
+  .ci-value {
+    font-size: 15px;
+    color: var(--white);
+  }
+  .ci-value a { color: var(--gold); text-decoration: none; }
+  .contact-form {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 4px;
+    padding: 48px;
+  }
+  .form-group {
+    margin-bottom: 24px;
+  }
+  .form-label {
+    display: block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.4);
+    margin-bottom: 10px;
+  }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 2px;
+    padding: 14px 18px;
+    color: var(--white);
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.3s;
+    outline: none;
+  }
+  .form-input:focus { border-color: var(--gold); }
+  .form-input::placeholder { color: rgba(255,255,255,0.2); }
+  textarea.form-input { min-height: 120px; resize: vertical; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-submit {
+    width: 100%;
+    background: var(--gold);
+    color: var(--charcoal);
+    border: none;
+    padding: 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: background 0.3s;
+    font-family: 'Inter', sans-serif;
+  }
+  .form-submit:hover { background: var(--gold-light); }
+
+  /* FOOTER */
+  footer {
+    background: #050505;
+    padding: 80px 60px 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 60px;
+  }
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.35);
+    margin-top: 20px;
+    max-width: 280px;
+  }
+  .footer-col-title {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 14px; }
+  .footer-links a {
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--white); }
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-copy {
+    font-size: 13px;
+    color: rgba(255,255,255,0.2);
+  }
+  .social-links {
+    display: flex;
+    gap: 20px;
+  }
+  .social-link {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: rgba(255,255,255,0.5);
+    text-decoration: none;
+    font-size: 16px;
+    transition: all 0.3s;
+  }
+  .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  /* FLOATING CTAS */
+  .floating-ctas {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 500;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .float-btn {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 22px;
+    transition: transform 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  .float-btn:hover { transform: scale(1.1); }
+  .float-wa { background: #25D366; }
+  .float-call { background: var(--gold); color: var(--charcoal); font-size: 20px; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+  @keyframes countUp {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.15s; }
+  .reveal-delay-2 { transition-delay: 0.3s; }
+  .reveal-delay-3 { transition-delay: 0.45s; }
+
+  /* PROCESS */
+  #process {
+    background: var(--charcoal);
+    padding: 140px 60px;
+    border-top: 1px solid rgba(255,255,255,0.04);
+  }
+  #process .section-title { margin-bottom: 80px; text-align: center; }
+  #process .section-eyebrow { justify-content: center; margin-bottom: 20px; }
+  #process .section-eyebrow::before { display: none; }
+  .process-steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+  .process-steps::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 12.5%;
+    right: 12.5%;
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(201,168,76,0.3), transparent);
+  }
+  .process-step {
+    text-align: center;
+    padding: 0 20px;
+  }
+  .step-num {
+    width: 56px; height: 56px;
+    background: rgba(201,168,76,0.1);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 24px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--gold);
+    position: relative;
+    z-index: 1;
+    background: var(--charcoal);
+  }
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    margin-bottom: 12px;
+    color: var(--white);
+  }
+  .step-desc {
+    font-size: 13px;
+    line-height: 1.7;
+    color: rgba(255,255,255,0.4);
+  }
+
+  /* WHY CHOOSE US */
+  #why {
+    background: var(--gold);
+    padding: 140px 60px;
+  }
+  .why-inner {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 100px;
+    align-items: start;
+  }
+  #why .section-eyebrow { color: rgba(0,0,0,0.4); }
+  #why .section-eyebrow::before { background: rgba(0,0,0,0.3); }
+  #why .section-title { color: var(--charcoal); font-size: clamp(36px, 4vw, 56px); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .why-item {
+    background: rgba(0,0,0,0.08);
+    padding: 32px;
+    border-radius: 4px;
+  }
+  .why-icon { font-size: 28px; margin-bottom: 16px; display: block; }
+  .why-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--charcoal);
+    margin-bottom: 10px;
+    font-family: 'Playfair Display', serif;
+  }
+  .why-desc { font-size: 13px; line-height: 1.7; color: rgba(0,0,0,0.55); }
+
+  /* Mobile hamburger placeholder */
+  .menu-btn { display: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links { display: none; }
+    .menu-btn {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .menu-btn span { width: 24px; height: 1.5px; background: var(--white); display: block; }
+
+    #about { grid-template-columns: 1fr; gap: 60px; padding: 100px 24px; }
+    .about-image-stack { height: 300px; }
+    #services { padding: 100px 24px; }
+    .services-grid { grid-template-columns: 1fr; gap: 2px; }
+    #academy { padding: 100px 24px; }
+    .academy-inner { grid-template-columns: 1fr; gap: 60px; }
+    #gallery { padding: 100px 24px; }
+    .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: auto; }
+    .gallery-item:first-child { grid-column: span 2; grid-row: span 1; }
+    #youtube { padding: 100px 24px; }
+    .yt-videos { grid-template-columns: 1fr; gap: 32px; }
+    .yt-header { flex-direction: column; align-items: flex-start; gap: 24px; }
+    #testimonials { padding: 100px 24px; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    #contact { grid-template-columns: 1fr; gap: 60px; padding: 100px 24px; }
+    .contact-form { padding: 32px 24px; }
+    footer { padding: 60px 24px 32px; }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .footer-bottom { flex-direction: column; gap: 20px; text-align: center; }
+    #process { padding: 100px 24px; }
+    .process-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
+    .process-steps::before { display: none; }
+    #why { padding: 100px 24px; }
+    .why-inner { grid-template-columns: 1fr; gap: 60px; }
+    .why-grid { grid-template-columns: 1fr; }
+    .floating-ctas { bottom: 20px; right: 16px; }
+    .hero-actions { flex-direction: column; align-items: center; }
+    body { cursor: auto; }
+    #cursor, #cursor-follower { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-follower"></div>
+
+<!-- FLOATING CTAS -->
+<div class="floating-ctas">
+  <a href="https://wa.me/919821690766" class="float-btn float-wa" title="WhatsApp">💬</a>
+  <a href="tel:+919971022065" class="float-btn float-call" title="Call Us">📞</a>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">MM</div>
+    <div class="nav-logo-text">Beauty Salon &<br><span>Professional Academy</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#academy">Academy</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#youtube">Videos</a></li>
+    <li><a href="#contact" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="menu-btn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <canvas id="hero-canvas"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Jeypore's Premier Beauty Destination</p>
+    <h1 class="hero-title">Where Beauty<br>Meets <em>Artistry</em></h1>
+    <p class="hero-sub">MM Beauty Salon & Professional Academy — crafting confidence through expert makeup, hair, skincare, and professional beauty education.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Book Appointment</a>
+      <a href="#academy" class="btn-ghost">Explore Academy</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <span class="scroll-text">Scroll</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">Bridal Makeup <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Hair Styling <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Skin Care <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Nail Art <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Pedicure & Manicure <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Professional Courses <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Hair & Makeup Competition <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Beauty Academy <span class="marquee-dot"></span></div>
+    <!-- Duplicate -->
+    <div class="marquee-item">Bridal Makeup <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Hair Styling <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Skin Care <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Nail Art <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Pedicure & Manicure <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Professional Courses <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Hair & Makeup Competition <span class="marquee-dot"></span></div>
+    <div class="marquee-item">Beauty Academy <span class="marquee-dot"></span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-left reveal">
+    <div class="section-eyebrow">Our Story</div>
+    <h2 class="section-title">The Art of<br><em>Transformation</em></h2>
+    <p class="about-desc">MM Beauty Salon & Professional Academy stands as Jeypore's most trusted beauty destination. Founded with a passion for crafting beauty that goes beyond the surface, we bring world-class techniques to the heart of Odisha.</p>
+    <p class="about-desc">From bridal makeovers to everyday glamour, our expert team of certified professionals is dedicated to making every client feel extraordinary. We also train the next generation of beauty artists through our Professional Academy.</p>
+    <div class="about-stats">
+      <div class="stat-item reveal reveal-delay-1">
+        <div class="stat-number" data-target="5000">0</div>
+        <div class="stat-label">Happy Clients</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-2">
+        <div class="stat-number" data-target="500">0</div>
+        <div class="stat-label">Students Trained</div>
+      </div>
+      <div class="stat-item reveal reveal-delay-3">
+        <div class="stat-number" data-target="10">0</div>
+        <div class="stat-label">Years Experience</div>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-number">★★★★★</div>
+        <div class="stat-label">Client Rating</div>
+      </div>
+    </div>
+  </div>
+  <div class="about-right reveal reveal-delay-2">
+    <div class="about-image-stack">
+      <div class="about-img-main"></div>
+      <div class="about-img-accent">
+        <div class="big-num">1<span style="font-size:28px">+</span></div>
+        <div class="big-label">Decade of<br>Beauty Excellence</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-eyebrow reveal">Our Expertise</div>
+  <h2 class="section-title reveal">Premium Beauty<br>Services</h2>
+  <div class="services-grid" style="margin-top: 64px;">
+    <div class="service-card reveal">
+      <span class="service-icon">💄</span>
+      <div class="service-number">01</div>
+      <div class="service-name">Bridal & Party Makeup</div>
+      <div class="service-desc">Flawless, long-lasting bridal and occasion makeup using premium products. HD, airbrush, and traditional looks crafted for your perfect day.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">💇‍♀️</span>
+      <div class="service-number">02</div>
+      <div class="service-name">Hair Styling & Treatment</div>
+      <div class="service-desc">Expert cuts, coloring, smoothening, keratin, and creative styling. Your hair transformed by professionals who understand your vision.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">✨</span>
+      <div class="service-number">03</div>
+      <div class="service-name">Skin Care & Facials</div>
+      <div class="service-desc">Advanced facials, clean-ups, bleach, and de-tan treatments designed to reveal your skin's natural radiance.</div>
+    </div>
+    <div class="service-card reveal">
+      <span class="service-icon">💅</span>
+      <div class="service-number">04</div>
+      <div class="service-name">Nail Art & Extensions</div>
+      <div class="service-desc">Creative nail art, gel extensions, acrylic nails, and classic manicures. Miniature masterpieces on every fingertip.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <span class="service-icon">🌿</span>
+      <div class="service-number">05</div>
+      <div class="service-name">Pedicure & Manicure</div>
+      <div class="service-desc">Luxurious hand and foot care therapies with premium products. Relax, restore, and emerge refreshed from tip to toe.</div>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <span class="service-icon">🎓</span>
+      <div class="service-number">06</div>
+      <div class="service-name">Beauty Academy Courses</div>
+      <div class="service-desc">Professional beauty courses designed to launch your career. Learn from certified experts with hands-on training and certification.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-eyebrow">Your Journey</div>
+  <h2 class="section-title">The MM<br>Experience</h2>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <div class="step-title">Consultation</div>
+      <div class="step-desc">We listen to your vision, understand your style, and design a bespoke beauty plan just for you.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-1">
+      <div class="step-num">2</div>
+      <div class="step-title">Preparation</div>
+      <div class="step-desc">Premium products are selected, skin prep begins, and everything is tailored to your specific needs.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-2">
+      <div class="step-num">3</div>
+      <div class="step-title">Transformation</div>
+      <div class="step-desc">Our expert team works their magic, creating a look that enhances your natural beauty.</div>
+    </div>
+    <div class="process-step reveal reveal-delay-3">
+      <div class="step-num">4</div>
+      <div class="step-title">Reveal</div>
+      <div class="step-desc">Step out with absolute confidence. Your transformation is complete — you look stunning, you feel stunning.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMY -->
+<section id="academy">
+  <div class="academy-inner">
+    <div class="academy-left reveal">
+      <div class="section-eyebrow">Professional Training</div>
+      <h2 class="section-title">MM Beauty<br><em>Academy</em></h2>
+      <p class="academy-desc">Launch your career in the booming beauty industry with our professional training programs. Certified instructors, industry-standard techniques, and real hands-on experience.</p>
+      <ul class="course-list">
+        <li class="course-item">
+          <div class="course-icon">💄</div>
+          <div>
+            <div class="course-name">Professional Makeup Artist Course</div>
+            <div class="course-dur">3 Months · Certificate Awarded</div>
+          </div>
+        </li>
+        <li class="course-item">
+          <div class="course-icon">💇‍♀️</div>
+          <div>
+            <div class="course-name">Hair Styling & Coloring Diploma</div>
+            <div class="course-dur">3 Months · Certificate Awarded</div>
+          </div>
+        </li>
+        <li class="course-item">
+          <div class="course-icon">✨</div>
+          <div>
+            <div class="course-name">Skincare & Facial Specialist</div>
+            <div class="course-dur">2 Months · Certificate Awarded</div>
+          </div>
+        </li>
+        <li class="course-item">
+          <div class="course-icon">💅</div>
+          <div>
+            <div class="course-name">Nail Art & Extension Technician</div>
+            <div class="course-dur">1 Month · Certificate Awarded</div>
+          </div>
+        </li>
+        <li class="course-item">
+          <div class="course-icon">🌿</div>
+          <div>
+            <div class="course-name">Complete Beauty Professional Program</div>
+            <div class="course-dur">6 Months · Master Certificate</div>
+          </div>
+        </li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:inline-block;margin-top:40px">Enroll Now</a>
+    </div>
+    <div class="academy-right reveal reveal-delay-2">
+      <div class="competition-card">
+        <div class="comp-badge">Live Event</div>
+        <h3 class="comp-title">Hair & Makeup<br>Competition 2025</h3>
+        <div class="comp-detail">🏆 <span>Win Cash Prize of <span class="comp-highlight">₹25,000</span></span></div>
+        <div class="comp-detail">📜 <span>Certificate of Participation for All</span></div>
+        <div class="comp-detail">🎓 <span>Free 3-Month Professional Course (Winners)</span></div>
+        <div class="comp-detail">✨ <span>Win Exciting Awards & Recognition</span></div>
+        <div class="comp-detail">💼 <span>Join Our Upcoming Professional Batches</span></div>
+        <div class="comp-detail">💰 <span>Registration Fee: <span class="comp-highlight">₹1,000 only</span></span></div>
+        <a href="tel:+919971022065" class="btn-primary" style="display:inline-block;margin-top:32px;width:100%;text-align:center">Register Now · 9971022065</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why">
+  <div class="why-inner">
+    <div class="reveal">
+      <div class="section-eyebrow">Why MM</div>
+      <h2 class="section-title">Jeypore's Most<br>Trusted Beauty<br>Studio</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-item reveal">
+        <span class="why-icon">🏆</span>
+        <div class="why-title">Award-Winning Team</div>
+        <div class="why-desc">Our artists are recognized at regional and national competitions, bringing that excellence to every client.</div>
+      </div>
+      <div class="why-item reveal reveal-delay-1">
+        <span class="why-icon">🌟</span>
+        <div class="why-title">Premium Products Only</div>
+        <div class="why-desc">We use only certified, skin-safe, professional-grade products. Your skin deserves nothing less.</div>
+      </div>
+      <div class="why-item reveal reveal-delay-2">
+        <span class="why-icon">📱</span>
+        <div class="why-title">Huge Social Following</div>
+        <div class="why-desc">A thriving Instagram & YouTube community that trusts our expertise. Join thousands who swear by MM Beauty.</div>
+      </div>
+      <div class="why-item reveal reveal-delay-3">
+        <span class="why-icon">🎓</span>
+        <div class="why-title">Certified Education</div>
+        <div class="why-desc">Our Academy courses are structured, certified, and designed to actually launch your beauty career.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="section-eyebrow reveal">Instagram Gallery</div>
+  <h2 class="section-title reveal">Our Work<br>Speaks For Itself</h2>
+  <p class="gallery-sub reveal">Follow us on Instagram <strong>@mmbeautysalon_4</strong> to see our latest transformations, client looks, and behind-the-scenes moments.</p>
+  <div class="gallery-grid">
+    <div class="gallery-item reveal">
+      <div class="gallery-placeholder">💄</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-text">View on Instagram</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <div class="gallery-placeholder">💇‍♀️</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-text">View on Instagram</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-2">
+      <div class="gallery-placeholder">✨</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-text">View on Instagram</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-3">
+      <div class="gallery-placeholder">💅</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-text">View on Instagram</div></div>
+    </div>
+    <div class="gallery-item reveal reveal-delay-1">
+      <div class="gallery-placeholder">🌿</div>
+      <div class="gallery-overlay"><div class="gallery-overlay-text">View on Instagram</div></div>
+    </div>
+  </div>
+  <div class="ig-cta reveal">
+    <a href="https://www.instagram.com/mmbeautysalon_4" target="_blank" class="btn-primary" style="background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045); color: white; border-radius: 4px;">
+      Follow @mmbeautysalon_4 on Instagram
+    </a>
+  </div>
+</section>
+
+<!-- YOUTUBE -->
+<section id="youtube">
+  <div class="yt-header">
+    <div>
+      <div class="section-eyebrow reveal">YouTube Channel</div>
+      <h2 class="section-title reveal">Watch Our<br><em>Tutorials & Transforms</em></h2>
+    </div>
+    <a href="https://www.youtube.com/@mmbeautysalon_4" target="_blank" class="btn-ghost reveal" style="white-space:nowrap; flex-shrink:0;">View Channel →</a>
+  </div>
+  <div class="yt-videos">
+    <div class="yt-card reveal">
+      <div class="yt-thumb">
+        <iframe class="yt-embed" src="https://www.youtube.com/embed?listType=user_uploads&list=mmbeautysalon_4" title="MM Beauty Salon YouTube" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <div class="yt-title">MM Beauty Salon — Latest Tutorials</div>
+      <div class="yt-meta">@mmbeautysalon_4 · YouTube</div>
+    </div>
+    <div class="yt-card reveal reveal-delay-1">
+      <div class="yt-thumb" style="background: linear-gradient(135deg, #1a1a1a, #2a1010); display:flex; align-items:center; justify-content:center; border-radius:4px;">
+        <div style="text-align:center;">
+          <div style="font-size:48px; margin-bottom:12px;">▶</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.4); letter-spacing:1px;">Bridal Makeup Tutorials</div>
+        </div>
+      </div>
+      <div class="yt-title">Bridal Transformation Series</div>
+      <div class="yt-meta">Makeup · Hair · Styling</div>
+    </div>
+    <div class="yt-card reveal reveal-delay-2">
+      <div class="yt-thumb" style="background: linear-gradient(135deg, #1a1a1a, #101a10); display:flex; align-items:center; justify-content:center; border-radius:4px;">
+        <div style="text-align:center;">
+          <div style="font-size:48px; margin-bottom:12px;">▶</div>
+          <div style="font-size:13px; color:rgba(255,255,255,0.4); letter-spacing:1px;">Academy Training Sessions</div>
+        </div>
+      </div>
+      <div class="yt-title">Professional Beauty Course Demos</div>
+      <div class="yt-meta">Academy · Training · Courses</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-eyebrow reveal">Client Stories</div>
+  <h2 class="section-title reveal" style="color:var(--charcoal)">What Our Clients<br>Are Saying</h2>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">My bridal makeup was absolutely perfect. MM Beauty made me feel like a queen on my wedding day. The team understood exactly what I wanted and delivered beyond my expectations.</p>
+      <div class="testi-name">Priya Sharma</div>
+      <div class="testi-role">Bride · Jeypore</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">I enrolled in their 3-month makeup course and it completely transformed my career. The trainers are patient, skilled, and truly passionate about teaching. I now run my own studio!</p>
+      <div class="testi-name">Sunita Patel</div>
+      <div class="testi-role">Academy Graduate · Now a Professional Artist</div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-stars">★★★★★</div>
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Best salon in Jeypore, hands down. The ambiance is luxurious, the team is professional, and the results are stunning every single time. MM Beauty is my forever salon.</p>
+      <div class="testi-name">Anjali Mishra</div>
+      <div class="testi-role">Regular Client · Jeypore</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="reveal">
+    <div class="section-eyebrow">Get In Touch</div>
+    <h2 class="section-title">Let's Begin Your<br><em>Transformation</em></h2>
+    <p class="contact-desc">Book an appointment, enquire about our courses, or register for the Hair & Makeup Competition. We'd love to hear from you.</p>
+    <ul class="contact-info">
+      <li class="contact-info-item">
+        <span class="ci-icon">📍</span>
+        <div>
+          <div class="ci-label">Location</div>
+          <div class="ci-value">Jeypore, Koraput District, Odisha, India</div>
+        </div>
+      </li>
+      <li class="contact-info-item">
+        <span class="ci-icon">📞</span>
+        <div>
+          <div class="ci-label">Phone</div>
+          <div class="ci-value"><a href="tel:+919971022065">+91 9971022065</a></div>
+        </div>
+      </li>
+      <li class="contact-info-item">
+        <span class="ci-icon">💬</span>
+        <div>
+          <div class="ci-label">WhatsApp</div>
+          <div class="ci-value"><a href="https://wa.me/919821690766">+91 9821690766</a></div>
+        </div>
+      </li>
+      <li class="contact-info-item">
+        <span class="ci-icon">📸</span>
+        <div>
+          <div class="ci-label">Instagram</div>
+          <div class="ci-value"><a href="https://www.instagram.com/mmbeautysalon_4" target="_blank">@mmbeautysalon_4</a></div>
+        </div>
+      </li>
+      <li class="contact-info-item">
+        <span class="ci-icon">▶</span>
+        <div>
+          <div class="ci-label">YouTube</div>
+          <div class="ci-value"><a href="https://www.youtube.com/@mmbeautysalon_4" target="_blank">@mmbeautysalon_4</a></div>
+        </div>
+      </li>
+    </ul>
+  </div>
+  <div class="contact-form reveal reveal-delay-2">
+    <h3 style="font-family:'Playfair Display',serif; font-size:24px; margin-bottom:32px; font-weight:400;">Book an Appointment</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input type="text" class="form-input" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone Number</label>
+        <input type="tel" class="form-input" placeholder="+91 00000 00000">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Service Required</label>
+      <select class="form-input" style="appearance:none;">
+        <option value="" disabled selected style="color:#333">Select a service</option>
+        <option>Bridal Makeup</option>
+        <option>Party Makeup</option>
+        <option>Hair Styling</option>
+        <option>Skin Facial</option>
+        <option>Nail Art</option>
+        <option>Pedicure / Manicure</option>
+        <option>Academy Course Enquiry</option>
+        <option>Competition Registration</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Message</label>
+      <textarea class="form-input" placeholder="Tell us more about what you need..."></textarea>
+    </div>
+    <button class="form-submit">Send Enquiry</button>
+    <p style="font-size:12px;color:rgba(255,255,255,0.3);text-align:center;margin-top:16px;">Or WhatsApp us directly at +91 9821690766</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div class="nav-logo-icon">MM</div>
+        <div style="font-family:'Playfair Display',serif;font-size:14px;letter-spacing:1px;line-height:1.4;">
+          Beauty Salon<br><span style="color:var(--gold)">Professional Academy</span>
+        </div>
+      </div>
+      <p>Jeypore's most trusted beauty destination. We craft confidence, one transformation at a time.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Services</div>
+      <ul class="footer-links">
+        <li><a href="#services">Bridal Makeup</a></li>
+        <li><a href="#services">Hair Styling</a></li>
+        <li><a href="#services">Skin Care</a></li>
+        <li><a href="#services">Nail Art</a></li>
+        <li><a href="#services">Pedicure & Manicure</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Academy</div>
+      <ul class="footer-links">
+        <li><a href="#academy">Makeup Course</a></li>
+        <li><a href="#academy">Hair Diploma</a></li>
+        <li><a href="#academy">Skincare Course</a></li>
+        <li><a href="#academy">Nail Art Course</a></li>
+        <li><a href="#academy">Competition 2025</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Connect</div>
+      <ul class="footer-links">
+        <li><a href="https://www.instagram.com/mmbeautysalon_4" target="_blank">Instagram</a></li>
+        <li><a href="https://www.youtube.com/@mmbeautysalon_4" target="_blank">YouTube</a></li>
+        <li><a href="tel:+919971022065">+91 9971022065</a></li>
+        <li><a href="https://wa.me/919821690766">WhatsApp</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 MM Beauty Salon & Professional Academy. All rights reserved. Jeypore, Odisha.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/mmbeautysalon_4" class="social-link" title="Instagram">📸</a>
+      <a href="https://www.youtube.com/@mmbeautysalon_4" class="social-link" title="YouTube">▶</a>
+      <a href="https://wa.me/919821690766" class="social-link" title="WhatsApp">💬</a>
+      <a href="tel:+919971022065" class="social-link" title="Call">📞</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// --- CUSTOM CURSOR ---
+const cursor = document.getElementById('cursor');
+const follower = document.getElementById('cursor-follower');
+let mx = 0, my = 0, fx = 0, fy = 0;
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 6 + 'px';
+  cursor.style.top = my - 6 + 'px';
+});
+function animateFollower() {
+  fx += (mx - fx - 18) * 0.12;
+  fy += (my - fy - 18) * 0.12;
+  follower.style.left = fx + 'px';
+  follower.style.top = fy + 'px';
+  requestAnimationFrame(animateFollower);
+}
+animateFollower();
+
+// Hover effects on interactive elements
+document.querySelectorAll('a, button, .service-card, .gallery-item').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    follower.style.width = '60px';
+    follower.style.height = '60px';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    follower.style.width = '36px';
+    follower.style.height = '36px';
+  });
+});
+
+// --- NAVBAR ---
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// --- HERO CANVAS (Gold particles) ---
+const canvas = document.getElementById('hero-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resize() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resize();
+window.addEventListener('resize', resize);
+
+document.addEventListener('mousemove', e => {
+  mouseX = e.clientX;
+  mouseY = e.clientY;
+});
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.opacity = Math.random() * 0.5 + 0.1;
+    this.vx = (Math.random() - 0.5) * 0.4;
+    this.vy = (Math.random() - 0.5) * 0.4;
+    this.life = Math.random() * 200 + 100;
+    this.maxLife = this.life;
+  }
+  update() {
+    const dx = mouseX - this.x;
+    const dy = mouseY - this.y;
+    const dist = Math.sqrt(dx*dx + dy*dy);
+    if (dist < 150) {
+      this.vx -= (dx / dist) * 0.3;
+      this.vy -= (dy / dist) * 0.3;
+    }
+    this.vx *= 0.99;
+    this.vy *= 0.99;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life--;
+    if (this.life <= 0 || this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+      this.reset();
+    }
+  }
+  draw() {
+    const alpha = (this.life / this.maxLife) * this.opacity;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(201, 168, 76, ${alpha})`;
+    ctx.fill();
+  }
+}
+
+for (let i = 0; i < 120; i++) particles.push(new Particle());
+
+function animateCanvas() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => { p.update(); p.draw(); });
+  // Connect nearby particles
+  for (let i = 0; i < particles.length; i++) {
+    for (let j = i + 1; j < particles.length; j++) {
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.sqrt(dx*dx + dy*dy);
+      if (dist < 80) {
+        ctx.beginPath();
+        ctx.moveTo(particles[i].x, particles[i].y);
+        ctx.lineTo(particles[j].x, particles[j].y);
+        ctx.strokeStyle = `rgba(201, 168, 76, ${0.06 * (1 - dist/80)})`;
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(animateCanvas);
+}
+animateCanvas();
+
+// --- LENIS SMOOTH SCROLLING (inline fallback) ---
+// Since Lenis CDN may not load, we implement our own smooth scroll
+let scrollY = 0;
+let targetY = 0;
+let isScrolling = false;
+
+// For standard browsers - smooth scroll via CSS is already active
+// We'll use a lightweight lerp for the reveal observer
+
+// --- INTERSECTION OBSERVER (REVEAL) ---
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => io.observe(el));
+
+// --- COUNTER ANIMATION ---
+const counters = document.querySelectorAll('[data-target]');
+const cio = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target;
+      const target = parseInt(el.dataset.target);
+      let current = 0;
+      const step = target / 60;
+      const interval = setInterval(() => {
+        current += step;
+        if (current >= target) {
+          current = target;
+          clearInterval(interval);
+          if (target >= 1000) el.textContent = (target/1000).toFixed(0) + 'K+';
+          else el.textContent = target + '+';
+        } else {
+          if (target >= 1000) el.textContent = Math.floor(current/1000*10)/10 + 'K';
+          else el.textContent = Math.floor(current);
+        }
+      }, 25);
+      cio.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+counters.forEach(c => cio.observe(c));
+
+// --- HERO PARALLAX ---
+window.addEventListener('scroll', () => {
+  const hero = document.getElementById('hero');
+  const scrolled = window.scrollY;
+  const heroContent = hero.querySelector('.hero-content');
+  if (scrolled < window.innerHeight) {
+    heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+    heroContent.style.opacity = 1 - scrolled / (window.innerHeight * 0.7);
+  }
+});
+
+// --- FORM SUBMIT ---
+document.querySelector('.form-submit').addEventListener('click', function() {
+  const wa = 'https://wa.me/919821690766?text=Hi%20MM%20Beauty%20Salon%2C%20I%20would%20like%20to%20book%20an%20appointment.';
+  window.open(wa, '_blank');
+});
+</script>
+</body>
+</html>
