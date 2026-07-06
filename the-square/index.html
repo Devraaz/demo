@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel The Square — Jeypore's Landmark of Comfort, Koraput, Odisha</title>
+<meta name="description" content="Hotel The Square in Jeypore, Koraput — 20 premium air-conditioned rooms, a 350-guest banquet hall and in-house dining. Book your stay, wedding or corporate event today.">
+<meta property="og:title" content="Hotel The Square — Jeypore, Koraput">
+<meta property="og:description" content="Luxury rooms, banquet hall for up to 350 guests, and in-house dining on Bell Road, Jeypore.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,ital@9..144,300..700,0..1&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14100D;
+  --surface:#1E1811;
+  --surface-2:#251E15;
+  --ink:#F5EFE6;
+  --muted:#9A9184;
+  --brass:#C9A15C;
+  --brass-dim:#8C733F;
+  --indigo:#3A4A6B;
+  --indigo-light:#5A6E97;
+  --success:#6B8F71;
+  --warn:#D1A054;
+  --error:#B5544A;
+  --line:rgba(245,239,230,0.10);
+  --radius:2px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Manrope',sans-serif;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;text-decoration:none;}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:500;line-height:1.05;letter-spacing:-0.01em;}
+.eyebrow{
+  font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--brass);
+  font-weight:700;display:flex;align-items:center;gap:12px;margin-bottom:18px;
+}
+.eyebrow::before{content:'';width:28px;height:1px;background:var(--brass);display:inline-block;}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;padding:15px 30px;font-size:13px;
+  letter-spacing:.12em;text-transform:uppercase;font-weight:700;border:1px solid transparent;
+  cursor:pointer;transition:all .45s var(--ease);position:relative;overflow:hidden;
+}
+.btn-primary{background:var(--brass);color:#181008;}
+.btn-primary:hover{background:#dfb471;transform:translateY(-2px);box-shadow:0 14px 30px -10px rgba(201,161,92,.55);}
+.btn-ghost{border-color:rgba(245,239,230,.35);color:var(--ink);}
+.btn-ghost:hover{border-color:var(--brass);color:var(--brass);}
+::selection{background:var(--brass);color:#14100D;}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal.in{opacity:1;transform:translateY(0);}
+.reveal-l{opacity:0;transform:translateX(-40px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal-l.in{opacity:1;transform:translateX(0);}
+.reveal-r{opacity:0;transform:translateX(40px);transition:opacity 1s var(--ease),transform 1s var(--ease);}
+.reveal-r.in{opacity:1;transform:translateX(0);}
+
+/* -------- topbar -------- */
+.topbar{
+  background:#0E0B08;font-size:12px;color:var(--muted);
+  border-bottom:1px solid var(--line);
+}
+.topbar .wrap{display:flex;justify-content:space-between;align-items:center;height:38px;}
+.topbar a{transition:color .3s;}
+.topbar a:hover{color:var(--brass);}
+.topbar-links{display:flex;gap:22px;}
+.topbar-social{display:flex;gap:16px;}
+@media(max-width:760px){.topbar .wrap{font-size:10.5px;}.topbar-links span{display:none;}}
+
+/* -------- header -------- */
+header{
+  position:sticky;top:0;z-index:100;
+  background:rgba(20,16,13,.72);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:background .4s;
+}
+.nav{display:flex;align-items:center;justify-content:space-between;height:84px;}
+.brand{display:flex;align-items:center;gap:14px;}
+.brand img{width:40px;height:40px;}
+.brand-text{font-family:'Fraunces',serif;font-size:19px;letter-spacing:.02em;}
+.brand-text small{display:block;font-family:'Manrope';font-size:9.5px;letter-spacing:.24em;color:var(--brass);text-transform:uppercase;font-weight:700;}
+.nav-links{display:flex;gap:40px;font-size:13px;letter-spacing:.03em;}
+.nav-links a{position:relative;padding:6px 0;color:var(--ink);opacity:.85;}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brass);transition:width .35s var(--ease);}
+.nav-links a:hover::after{width:100%;}
+.nav-links a:hover{opacity:1;}
+.nav-cta{display:flex;align-items:center;gap:18px;}
+.burger{display:none;width:26px;height:18px;position:relative;cursor:pointer;}
+.burger span{position:absolute;left:0;width:100%;height:1px;background:var(--ink);transition:all .3s;}
+.burger span:nth-child(1){top:0;}
+.burger span:nth-child(2){top:8px;}
+.burger span:nth-child(3){top:16px;}
+@media(max-width:920px){
+  .nav-links{display:none;}
+  .btn.nav-book{display:none;}
+  .burger{display:block;}
+}
+
+/* mobile menu */
+.mmenu{position:fixed;inset:0;background:#14100D;z-index:200;display:flex;flex-direction:column;
+  justify-content:center;gap:28px;padding:40px;transform:translateY(-100%);transition:transform .5s var(--ease);}
+.mmenu.open{transform:translateY(0);}
+.mmenu a{font-family:'Fraunces',serif;font-size:32px;}
+.mmenu-close{position:absolute;top:32px;right:32px;font-size:26px;cursor:pointer;}
+.mmenu .btn{align-self:flex-start;margin-top:12px;}
+
+/* -------- hero -------- */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;
+  background:#0f0c09;
+}
+.hero-bg{position:absolute;inset:0;z-index:0;}
+.hero-bg img{width:100%;height:100%;object-fit:cover;opacity:.34;transform:scale(1.12);will-change:transform;}
+.hero-bg::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(20,16,13,.5) 0%,rgba(20,16,13,.75) 55%,#14100D 100%);}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;width:100%;}
+.hero-content .eyebrow{margin-bottom:26px;}
+.hero-content h1{font-size:clamp(40px,6vw,74px);}
+.hero-content h1 em{font-style:italic;color:var(--brass);}
+.hero-content p{max-width:480px;margin:28px 0 40px;color:var(--muted);font-size:17px;line-height:1.7;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.hero-stage{position:relative;height:460px;}
+#heroCanvas{width:100%;height:100%;display:block;}
+.hero-stage-label{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:10.5px;
+  letter-spacing:.3em;text-transform:uppercase;color:var(--muted);}
+.scroll-cue{position:absolute;left:32px;bottom:34px;z-index:2;display:flex;align-items:center;gap:12px;
+  font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--muted);}
+.scroll-cue .line{width:1px;height:34px;background:var(--muted);position:relative;overflow:hidden;}
+.scroll-cue .line::after{content:'';position:absolute;top:-100%;left:0;width:100%;height:100%;background:var(--brass);
+  animation:scrollcue 2.2s ease-in-out infinite;}
+@keyframes scrollcue{0%{top:-100%;}50%{top:0%;}100%{top:100%;}}
+@media(max-width:920px){
+  .hero-grid{grid-template-columns:1fr;}
+  .hero-stage{height:280px;order:-1;}
+  .scroll-cue{display:none;}
+}
+
+/* -------- sections -------- */
+section{position:relative;padding:130px 0;}
+.section-tight{padding:90px 0;}
+.section-head{max-width:640px;margin-bottom:64px;}
+.section-head h2{font-size:clamp(30px,4vw,46px);}
+.section-head p{color:var(--muted);margin-top:20px;font-size:16px;line-height:1.75;}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center;}
+@media(max-width:860px){.split{grid-template-columns:1fr;gap:40px;}}
+
+/* about */
+.about-media{position:relative;}
+.about-media .frame{position:relative;overflow:hidden;border:1px solid var(--line);}
+.about-media img{width:100%;height:520px;object-fit:cover;transition:transform 1.4s var(--ease);}
+.about-media:hover img{transform:scale(1.06);}
+.about-media .tag{
+  position:absolute;bottom:-26px;right:-26px;background:var(--brass);color:#181008;padding:22px 26px;
+  font-family:'Fraunces',serif;font-size:15px;max-width:210px;line-height:1.4;box-shadow:0 20px 40px -14px rgba(0,0,0,.5);
+}
+.about-media .tag b{display:block;font-size:30px;}
+.about-text p{color:var(--muted);line-height:1.8;font-size:16px;margin-bottom:18px;}
+.diff-list{display:grid;grid-template-columns:1fr 1fr;gap:14px 30px;margin-top:32px;}
+.diff-list div{display:flex;gap:12px;align-items:center;font-size:14.5px;}
+.diff-list div::before{content:'';width:6px;height:6px;background:var(--brass);flex:none;transform:rotate(45deg);}
+
+/* stats */
+.stats{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;}
+.stat{padding:64px 20px;border-left:1px solid var(--line);}
+.stat:first-child{border-left:none;}
+.stat .num{font-family:'Fraunces',serif;font-size:clamp(34px,4vw,54px);color:var(--brass);display:flex;justify-content:center;align-items:baseline;gap:4px;}
+.stat .label{margin-top:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);}
+@media(max-width:760px){.stats-grid{grid-template-columns:repeat(2,1fr);}.stat:nth-child(3){border-left:none;}}
+
+/* why choose */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.why-card{background:var(--bg);padding:44px 36px;transition:background .4s;}
+.why-card:hover{background:var(--surface);}
+.why-card .idx{font-family:'Fraunces',serif;font-style:italic;color:var(--brass-dim);font-size:14px;}
+.why-card h3{margin:18px 0 12px;font-size:21px;}
+.why-card p{color:var(--muted);font-size:14.5px;line-height:1.7;}
+@media(max-width:860px){.why-grid{grid-template-columns:1fr;}}
+
+/* rooms */
+.rooms-bg{background:var(--surface);}
+.room-tabs{display:flex;gap:10px;margin-bottom:50px;flex-wrap:wrap;}
+.room-tab{padding:11px 22px;border:1px solid var(--line);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:all .3s;background:transparent;color:var(--muted);}
+.room-tab.active,.room-tab:hover{border-color:var(--brass);color:var(--brass);}
+.room-panels{position:relative;}
+.room-panel{display:none;}
+.room-panel.active{display:block;animation:fadein .6s var(--ease);}
+@keyframes fadein{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+.price-card{background:var(--bg);padding:34px 30px;}
+.price-card h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:6px;}
+.price-card .room-name{font-family:'Fraunces',serif;font-size:20px;margin-bottom:22px;}
+.price-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line);font-size:14px;}
+.price-row:first-of-type{border-top:none;}
+.price-row span:last-child{color:var(--brass);font-weight:700;}
+.plan-note{margin-top:26px;color:var(--muted);font-size:12.5px;letter-spacing:.04em;}
+@media(max-width:860px){.price-grid{grid-template-columns:1fr;}}
+
+.room-showcase{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-bottom:56px;}
+.room-photo{position:relative;overflow:hidden;height:340px;}
+.room-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease);}
+.room-photo:hover img{transform:scale(1.08);}
+.room-photo .cap{position:absolute;left:0;bottom:0;right:0;padding:22px 26px;
+  background:linear-gradient(0deg,rgba(0,0,0,.75),transparent);font-family:'Fraunces',serif;font-size:19px;}
+@media(max-width:760px){.room-showcase{grid-template-columns:1fr;}}
+
+/* amenities */
+.amenity-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:26px;}
+.amenity{text-align:center;padding:20px 8px;}
+.amenity .ic{width:46px;height:46px;margin:0 auto 16px;border:1px solid var(--line);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--brass);transition:all .35s;}
+.amenity:hover .ic{border-color:var(--brass);transform:translateY(-4px);}
+.amenity span{font-size:12px;letter-spacing:.04em;color:var(--muted);}
+@media(max-width:860px){.amenity-grid{grid-template-columns:repeat(3,1fr);}}
+@media(max-width:500px){.amenity-grid{grid-template-columns:repeat(2,1fr);}}
+
+/* banquet */
+.banquet{position:relative;padding:0;overflow:hidden;min-height:640px;display:flex;align-items:center;}
+.banquet-bg{position:absolute;inset:0;z-index:0;}
+.banquet-bg img{width:100%;height:120%;object-fit:cover;will-change:transform;}
+.banquet-bg::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,13,.94) 0%,rgba(20,16,13,.72) 46%,rgba(20,16,13,.25) 100%);}
+.banquet-content{position:relative;z-index:2;max-width:560px;padding:120px 0;}
+.banquet-content p{color:var(--muted);font-size:16px;line-height:1.8;margin:24px 0 34px;}
+.banquet-facts{display:flex;gap:40px;margin-bottom:38px;flex-wrap:wrap;}
+.banquet-facts div .num{font-family:'Fraunces',serif;font-size:38px;color:var(--brass);}
+.banquet-facts div .lbl{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-top:4px;}
+
+/* process */
+.process{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.process::before{content:'';position:absolute;top:26px;left:5%;right:5%;height:1px;background:var(--line);}
+.pstep{position:relative;padding:0 22px;}
+.pstep .dot{width:52px;height:52px;border:1px solid var(--brass);color:var(--brass);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-size:18px;background:var(--bg);margin-bottom:26px;position:relative;z-index:1;}
+.pstep h4{font-size:17px;margin-bottom:10px;}
+.pstep p{color:var(--muted);font-size:13.5px;line-height:1.65;}
+@media(max-width:860px){.process{grid-template-columns:1fr;gap:36px;}.process::before{display:none;}}
+
+/* testimonials */
+.testi-bg{background:var(--surface);}
+.testi-track-wrap{overflow:hidden;position:relative;}
+.testi-track{display:flex;gap:26px;transition:transform .7s var(--ease);}
+.testi-card{min-width:calc(33.333% - 18px);background:var(--bg);border:1px solid var(--line);padding:36px 32px;flex:none;}
+.testi-card .stars{color:var(--brass);letter-spacing:3px;margin-bottom:20px;font-size:14px;}
+.testi-card p{color:var(--ink);opacity:.9;font-size:15px;line-height:1.75;min-height:96px;}
+.testi-who{display:flex;align-items:center;gap:12px;margin-top:24px;}
+.testi-who .av{width:42px;height:42px;border-radius:50%;background:var(--indigo);display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;color:var(--ink);}
+.testi-who b{font-size:14px;display:block;}
+.testi-who span{font-size:11.5px;color:var(--muted);}
+.testi-nav{display:flex;gap:14px;margin-top:40px;}
+.testi-nav button{width:44px;height:44px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;transition:.3s;}
+.testi-nav button:hover{border-color:var(--brass);color:var(--brass);}
+@media(max-width:860px){.testi-card{min-width:100%;}}
+
+/* contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);}
+.contact-info{padding:56px 48px;background:var(--surface);}
+.contact-info .ci-row{display:flex;gap:18px;padding:20px 0;border-top:1px solid var(--line);}
+.contact-info .ci-row:first-child{border-top:none;}
+.contact-info .ci-row h4{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:6px;}
+.contact-info .ci-row p{color:var(--muted);font-size:14.5px;line-height:1.6;}
+.map-embed{position:relative;min-height:420px;filter:grayscale(.4) contrast(1.1);}
+.map-embed iframe{width:100%;height:100%;min-height:420px;border:0;position:absolute;inset:0;}
+@media(max-width:860px){.contact-grid{grid-template-columns:1fr;}}
+
+/* newsletter/cta band */
+.cta-band{background:linear-gradient(120deg,var(--indigo) 0%,#232945 100%);padding:80px 0;text-align:center;}
+.cta-band h2{font-size:clamp(26px,3.6vw,40px);margin-bottom:16px;}
+.cta-band p{color:rgba(245,239,230,.75);max-width:540px;margin:0 auto 34px;}
+
+/* footer */
+footer{padding:80px 0 0;border-top:1px solid var(--line);}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:50px;padding-bottom:60px;}
+.foot-brand{display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;}
+.foot-brand img{width:42px;}
+footer h5{font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin-bottom:22px;}
+footer ul{list-style:none;}
+footer li{margin-bottom:12px;font-size:14px;color:var(--muted);}
+footer li a:hover{color:var(--brass);}
+.foot-desc{color:var(--muted);font-size:14px;line-height:1.7;max-width:300px;}
+.foot-bottom{border-top:1px solid var(--line);padding:26px 0;display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);flex-wrap:wrap;gap:10px;}
+@media(max-width:860px){.foot-grid{grid-template-columns:1fr 1fr;}}
+
+/* sticky ctas */
+.sticky-ctas{position:fixed;right:26px;bottom:26px;display:flex;flex-direction:column;gap:14px;z-index:90;}
+.sticky-btn{width:54px;height:54px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 12px 26px -8px rgba(0,0,0,.55);cursor:pointer;transition:transform .3s;}
+.sticky-btn:hover{transform:scale(1.08);}
+.sticky-btn.wa{background:#3fae5e;}
+.sticky-btn.call{background:var(--brass);}
+
+/* counters helper */
+.count-plus::after{content:'+';}
+
+/* faq */
+.faq-item{border-top:1px solid var(--line);padding:26px 0;cursor:pointer;}
+.faq-item:last-child{border-bottom:1px solid var(--line);}
+.faq-q{display:flex;justify-content:space-between;align-items:center;font-family:'Fraunces',serif;font-size:19px;}
+.faq-q .plus{transition:transform .35s;color:var(--brass);font-size:22px;}
+.faq-item.open .plus{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .5s var(--ease);}
+.faq-a p{color:var(--muted);padding-top:16px;font-size:14.5px;line-height:1.75;max-width:640px;}
+
+@media(max-width:760px){
+  section{padding:80px 0;}
+  .wrap{padding:0 22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="topbar-links">
+      <a href="tel:+918977031134"><span>Call</span> 89770 31134</a>
+      <a href="mailto:gm@hotelthesquare.in">gm@hotelthesquare.in</a>
+    </div>
+    <div class="topbar-social">
+      <a href="https://www.facebook.com/hotelthesquare/" target="_blank" rel="noopener">Facebook</a>
+      <a href="https://instagram.com/hotelthesquare" target="_blank" rel="noopener">Instagram</a>
+    </div>
+  </div>
+</div>
+
+<header id="siteHeader">
+  <div class="wrap nav">
+    <a href="#top" class="brand">
+      <img src="logo.webp" alt="Hotel The Square logo">
+      <span class="brand-text">Hotel The Square<small>Jeypore · Koraput</small></span>
+    </a>
+    <nav class="nav-links">
+      <a href="#about">About</a>
+      <a href="#rooms">Rooms</a>
+      <a href="#amenities">Amenities</a>
+      <a href="#banquet">Banquet</a>
+      <a href="#testimonials">Guests</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-primary nav-book" href="#contact">Book Now</a>
+      <div class="burger" id="burgerBtn"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</header>
+
+<div class="mmenu" id="mmenu">
+  <div class="mmenu-close" id="mmenuClose">&times;</div>
+  <a href="#about">About</a>
+  <a href="#rooms">Rooms</a>
+  <a href="#amenities">Amenities</a>
+  <a href="#banquet">Banquet</a>
+  <a href="#testimonials">Guests</a>
+  <a href="#contact">Contact</a>
+  <a class="btn btn-primary" href="#contact">Book Now</a>
+</div>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-bg" id="heroBg"><img src="square-2.webp" alt="Premium room at Hotel The Square"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-content reveal">
+        <div class="eyebrow">Bell Road · Jeypore · Koraput</div>
+        <h1>Hotel that makes<br>every <em>moment</em> matter</h1>
+        <p>Twenty air-conditioned rooms, a banquet hall built for 350 guests, and a kitchen that doesn't cut corners — Jeypore's most complete address for stays, weddings and business.</p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Book a Room</a>
+          <a href="#banquet" class="btn btn-ghost">Plan an Event</a>
+        </div>
+      </div>
+      <div class="hero-stage reveal-r">
+        <canvas id="heroCanvas"></canvas>
+        <div class="hero-stage-label">The Square, in three dimensions</div>
+      </div>
+    </div>
+    <div class="scroll-cue"><span>Scroll</span><span class="line"></span></div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap split">
+      <div class="about-media reveal-l">
+        <div class="frame"><img src="square-2.webp" alt="Interior of Hotel The Square guest room"></div>
+        <div class="tag"><b>20</b>rooms across 3 floors, in the heart of town</div>
+      </div>
+      <div class="about-text reveal-r">
+        <div class="eyebrow">About the hotel</div>
+        <h2>A modern alternative to<br>the traditional hotel</h2>
+        <p>Hotel The Square blends contemporary design with everyday comfort — fully furnished, climate-controlled rooms built for business travellers, corporate stays and tourists alike, in a home-like setting that feels nothing like a typical hotel.</p>
+        <p>Centrally located on Bell Road, every room comes with an in-house telephone, individual climate control, satellite television and round-the-clock running water — the fundamentals, done properly.</p>
+        <div class="diff-list">
+          <div>Premium facilities</div>
+          <div>Comfortable surroundings</div>
+          <div>Luxury rooms</div>
+          <div>Friendly environment</div>
+          <div>Good food</div>
+          <div>Attentive staff</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats section-tight">
+    <div class="wrap stats-grid">
+      <div class="stat reveal"><div class="num"><span class="counter" data-target="20">0</span></div><div class="label">Premium Rooms</div></div>
+      <div class="stat reveal"><div class="num"><span class="counter" data-target="350">0</span><span>+</span></div><div class="label">Banquet Capacity</div></div>
+      <div class="stat reveal"><div class="num"><span class="counter" data-target="3">0</span></div><div class="label">Guest Floors</div></div>
+      <div class="stat reveal"><div class="num"><span class="counter" data-target="24">0</span></div><div class="label">Hour Front Desk</div></div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Why choose us</div>
+        <h2>What makes us different<br>from other hotels</h2>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="why-grid reveal">
+        <div class="why-card"><div class="idx">01</div><h3>Premium Facilities</h3><p>Air conditioning, power backup, CCTV and 24/7 front desk — the essentials, handled without fuss.</p></div>
+        <div class="why-card"><div class="idx">02</div><h3>Luxury Rooms</h3><p>Royal, Premium and Suite categories, each finished with contemporary interiors and full climate control.</p></div>
+        <div class="why-card"><div class="idx">03</div><h3>Good Food</h3><p>From complimentary breakfast to full-course dining, our in-house kitchen is built to satisfy.</p></div>
+        <div class="why-card"><div class="idx">04</div><h3>Comfortable Surroundings</h3><p>Centrally located on Bell Road — close to everything Jeypore has to offer.</p></div>
+        <div class="why-card"><div class="idx">05</div><h3>Friendly Environment</h3><p>A home-like atmosphere for business travellers, families and long-stay guests alike.</p></div>
+        <div class="why-card"><div class="idx">06</div><h3>Attentive Staff</h3><p>Housekeeping, room service and reception trained to anticipate, not just respond.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROOMS -->
+  <section id="rooms" class="rooms-bg">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Rooms & Rates</div>
+        <h2>Striking accommodation,<br>built for comfort</h2>
+        <p>Royal, Premium and Suite categories across CP, MAP and EP meal plans — pick the room and the plan that suits your stay.</p>
+      </div>
+
+      <div class="room-showcase reveal">
+        <div class="room-photo"><img src="square-1.webp" alt="Premium room"><div class="cap">Premium Room</div></div>
+        <div class="room-photo"><img src="square-2.webp" alt="Suite room"><div class="cap">The Square Suite</div></div>
+      </div>
+
+      <div class="room-tabs reveal">
+        <button class="room-tab active" data-tab="ep">EP — Room Only</button>
+        <button class="room-tab" data-tab="cp">CP — With Breakfast</button>
+        <button class="room-tab" data-tab="map">MAP — Breakfast + 1 Meal</button>
+      </div>
+
+      <div class="room-panels reveal">
+        <div class="room-panel active" id="panel-ep">
+          <div class="price-grid">
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹1,600</span></div></div>
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,200</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,000</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,600</span></div></div>
+            <div class="price-card"><h4>Suite</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹3,500</span></div></div>
+          </div>
+        </div>
+        <div class="room-panel" id="panel-cp">
+          <div class="price-grid">
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹1,800</span></div></div>
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,400</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,400</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹3,000</span></div></div>
+            <div class="price-card"><h4>Suite</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹4,000</span></div></div>
+          </div>
+        </div>
+        <div class="room-panel" id="panel-map">
+          <div class="price-grid">
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹2,400</span></div></div>
+            <div class="price-card"><h4>Royal</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹3,000</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Single Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹3,000</span></div></div>
+            <div class="price-card"><h4>Premium</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹3,600</span></div></div>
+            <div class="price-card"><h4>Suite</h4><div class="room-name">Double Room</div>
+              <div class="price-row"><span>Tariff</span><span>₹4,600</span></div></div>
+          </div>
+        </div>
+      </div>
+      <p class="plan-note">EP = Room Only · CP = Room + Breakfast · MAP = Breakfast + One Additional Meal. Rates per night, subject to change and taxes.</p>
+    </div>
+  </section>
+
+  <!-- AMENITIES -->
+  <section id="amenities">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">In every room</div>
+        <h2>Amenities that keep<br>your stay effortless</h2>
+      </div>
+      <div class="amenity-grid reveal">
+        <div class="amenity"><div class="ic">🛏</div><span>Premium Bed</span></div>
+        <div class="amenity"><div class="ic">❄️</div><span>Air Conditioner</span></div>
+        <div class="amenity"><div class="ic">🚿</div><span>Attached Bath</span></div>
+        <div class="amenity"><div class="ic">📺</div><span>Television</span></div>
+        <div class="amenity"><div class="ic">🔥</div><span>Geyser</span></div>
+        <div class="amenity"><div class="ic">🅿️</div><span>Parking</span></div>
+        <div class="amenity"><div class="ic">📶</div><span>Free Wi‑Fi</span></div>
+        <div class="amenity"><div class="ic">🔋</div><span>Power Backup</span></div>
+        <div class="amenity"><div class="ic">💳</div><span>Card Payment</span></div>
+        <div class="amenity"><div class="ic">🎥</div><span>CCTV</span></div>
+        <div class="amenity"><div class="ic">🛎</div><span>24/7 Reception</span></div>
+        <div class="amenity"><div class="ic">🧊</div><span>Refrigerator</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BANQUET -->
+  <section id="banquet" class="banquet">
+    <div class="banquet-bg" id="banquetBg"><img src="square-banquet hall.webp" alt="Banquet hall at Hotel The Square"></div>
+    <div class="wrap">
+      <div class="banquet-content reveal">
+        <div class="eyebrow">Weddings · Conferences · Celebrations</div>
+        <h2>A hall built to hold<br>your biggest moments</h2>
+        <p>Plush interiors, bright lighting and full Wi‑Fi coverage, with space for up to 350 guests. Smaller, more private rooms are available too — and our team can arrange outdoor catering for gatherings of any size.</p>
+        <div class="banquet-facts">
+          <div><div class="num">350</div><div class="lbl">Guest Capacity</div></div>
+          <div><div class="num">100%</div><div class="lbl">Wi‑Fi Coverage</div></div>
+          <div><div class="num">1</div><div class="lbl">Dedicated Team</div></div>
+        </div>
+        <a href="#contact" class="btn btn-primary">Enquire About Your Event</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section-tight">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Booking, simplified</div>
+        <h2>From enquiry to check-in</h2>
+      </div>
+      <div class="process reveal">
+        <div class="pstep"><div class="dot">01</div><h4>Enquire</h4><p>Call, WhatsApp or use the contact form to share your dates and requirements.</p></div>
+        <div class="pstep"><div class="dot">02</div><h4>Confirm</h4><p>Our team confirms room or hall availability and the plan that fits you best.</p></div>
+        <div class="pstep"><div class="dot">03</div><h4>Arrive</h4><p>Check in anytime — front desk and housekeeping are on hand around the clock.</p></div>
+        <div class="pstep"><div class="dot">04</div><h4>Relax</h4><p>Settle in and let the team take care of the rest, from meals to housekeeping.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testi-bg">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Guest experiences</div>
+        <h2>What our visitors say</h2>
+      </div>
+      <div class="testi-track-wrap reveal">
+        <div class="testi-track" id="testiTrack">
+          <div class="testi-card"><div class="stars">★★★★★</div><p>A modern hotel with genuinely comfortable rooms — exactly what we needed for a short business trip.</p>
+            <div class="testi-who"><div class="av">S</div><div><b>Samrat Rathore</b><span>Verified Guest</span></div></div></div>
+          <div class="testi-card"><div class="stars">★★★★★</div><p>Great location, an easy check-in, and interiors that felt far more modern than we expected in Jeypore.</p>
+            <div class="testi-who"><div class="av">P</div><div><b>Puja Patro</b><span>Verified Guest</span></div></div></div>
+          <div class="testi-card"><div class="stars">★★★★★</div><p>Spotless, comfortable rooms with strong water pressure and reliable AC — every small detail was covered.</p>
+            <div class="testi-who"><div class="av">B</div><div><b>Branded Sai</b><span>Verified Guest</span></div></div></div>
+          <div class="testi-card"><div class="stars">★★★★★</div><p>A wonderful place to spend time with family and friends — warm service from start to finish.</p>
+            <div class="testi-who"><div class="av">D</div><div><b>D. Kajol</b><span>Verified Guest</span></div></div></div>
+        </div>
+      </div>
+      <div class="testi-nav reveal">
+        <button id="testiPrev">←</button>
+        <button id="testiNext">→</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section-tight">
+    <div class="wrap split">
+      <div class="reveal-l">
+        <div class="eyebrow">Good to know</div>
+        <h2>Frequently asked<br>questions</h2>
+        <p style="color:var(--muted);margin-top:20px;font-size:15px;line-height:1.7;">Can't find what you're after? Reach out directly and our front desk will help.</p>
+      </div>
+      <div class="reveal-r">
+        <div class="faq-item open">
+          <div class="faq-q"><span>What meal plans do you offer?</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>We offer EP (room only), CP (room with breakfast) and MAP (breakfast plus one additional meal) across every room category.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>How many guests can the banquet hall hold?</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>Our main banquet hall comfortably seats up to 350 guests, with smaller private rooms available for more intimate gatherings.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Is parking available on site?</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>Yes — dedicated parking space is available for all guests, along with 24/7 CCTV coverage.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>Can you arrange outdoor catering?</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>Yes, our banquet team arranges outdoor catering for meetings and parties of all sizes, in addition to in-house events.</p></div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q"><span>What time is check-in and check-out?</span><span class="plus">+</span></div>
+          <div class="faq-a"><p>Front desk and housekeeping operate 24/7, so check-in is flexible around your travel schedule — just let us know your arrival time.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BAND -->
+  <section class="cta-band" style="padding:80px 0;">
+    <div class="wrap">
+      <h2>Ready to make your next stay matter?</h2>
+      <p>Rooms, dining and banquet space, all under one roof on Bell Road, Jeypore.</p>
+      <div class="hero-actions" style="justify-content:center;">
+        <a href="tel:+918977031134" class="btn btn-primary">Call to Book</a>
+        <a href="#contact" class="btn btn-ghost" style="border-color:rgba(245,239,230,.4);">Send an Enquiry</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="eyebrow">Get in touch</div>
+        <h2>Visit or reach us,<br>Bell Road, Jeypore</h2>
+      </div>
+      <div class="contact-grid reveal">
+        <div class="contact-info">
+          <div class="ci-row"><h4>Call Us</h4><p>8977031134 / 9337911207<br>06854-231134 / 06854-241934</p></div>
+          <div class="ci-row"><h4>Mail Us</h4><p>gm@hotelthesquare.in<br>info@hotelthesquare.in</p></div>
+          <div class="ci-row"><h4>Visit Us</h4><p>Bell Road, Jeypore, Koraput, Odisha</p></div>
+          <div class="ci-row"><h4>Front Desk</h4><p>Open 24 hours, every day</p></div>
+          <a href="https://wa.me/918977031134" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:26px;">WhatsApp Us</a>
+        </div>
+        <div class="map-embed">
+          <iframe src="https://maps.google.com/maps?q=Bell%20Road%20,%20Jeypore&t=m&z=13&output=embed&iwloc=near" loading="lazy" allowfullscreen title="Hotel The Square location map"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <div class="foot-brand"><img src="logo.webp" alt="Hotel The Square logo"><span class="brand-text">Hotel The Square</span></div>
+        <p class="foot-desc">A modern alternative to the traditional hotel — luxury rooms, in-house dining and a banquet hall for up to 350 guests, on Bell Road, Jeypore.</p>
+      </div>
+      <div>
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#amenities">Amenities</a></li>
+          <li><a href="#banquet">Banquet Hall</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Disclaimer</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Newsletter</h5>
+        <p class="foot-desc" style="margin-bottom:16px;">Offers and updates from Hotel The Square, occasionally, never spam.</p>
+        <form id="newsForm" style="display:flex;border:1px solid var(--line);">
+          <input type="email" required placeholder="Your email" style="flex:1;background:transparent;border:0;padding:14px;color:var(--ink);font-family:'Manrope';font-size:13px;outline:none;">
+          <button type="submit" style="background:var(--brass);border:0;padding:0 18px;color:#181008;font-weight:700;cursor:pointer;">→</button>
+        </form>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year"></span> Hotel The Square. All rights reserved.</span>
+      <span>Bell Road, Jeypore, Koraput, Odisha</span>
+    </div>
+  </div>
+</footer>
+
+<div class="sticky-ctas">
+  <a href="https://wa.me/918977031134" target="_blank" rel="noopener" class="sticky-btn wa" title="WhatsApp us" aria-label="WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><path d="M12 2C6.48 2 2 6.36 2 11.75c0 1.98.6 3.82 1.63 5.36L2 22l5.06-1.6a10.2 10.2 0 0 0 4.94 1.27c5.52 0 10-4.36 10-9.75S17.52 2 12 2zm0 17.8c-1.6 0-3.1-.44-4.38-1.2l-.31-.18-3 .95.98-2.86-.2-.3a7.7 7.7 0 0 1-1.3-4.26C3.79 7.46 7.4 4 12 4s8.21 3.46 8.21 7.75-3.61 7.75-8.21 7.75z"/></svg>
+  </a>
+  <a href="tel:+918977031134" class="sticky-btn call" title="Call now" aria-label="Call">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="#181008"><path d="M6.6 10.8c1.4 2.8 3.7 5.1 6.5 6.5l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.5.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.2.2 2.4.6 3.5.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+  </a>
+</div>
+
+<script src="https://unpkg.com/three@0.128.0/build/three.min.js"></script>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+
+/* burger menu */
+const burgerBtn=document.getElementById('burgerBtn'),mmenu=document.getElementById('mmenu'),mmenuClose=document.getElementById('mmenuClose');
+burgerBtn.addEventListener('click',()=>mmenu.classList.add('open'));
+mmenuClose.addEventListener('click',()=>mmenu.classList.remove('open'));
+mmenu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>mmenu.classList.remove('open')));
+
+/* reveal on scroll */
+const revealEls=document.querySelectorAll('.reveal,.reveal-l,.reveal-r');
+const io=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:.15});
+revealEls.forEach(el=>io.observe(el));
+
+/* header bg on scroll */
+const header=document.getElementById('siteHeader');
+window.addEventListener('scroll',()=>{
+  header.style.boxShadow = window.scrollY>40 ? '0 10px 30px -20px rgba(0,0,0,.6)':'none';
+});
+
+/* parallax hero + banquet images */
+const heroBgImg=document.querySelector('#heroBg img');
+const banquetBgImg=document.querySelector('#banquetBg img');
+function onScrollParallax(){
+  const y=window.scrollY;
+  if(heroBgImg) heroBgImg.style.transform = `scale(1.12) translateY(${y*0.18}px)`;
+  const banquetSection=document.getElementById('banquet');
+  if(banquetSection && banquetBgImg){
+    const rect=banquetSection.getBoundingClientRect();
+    const offset=rect.top* -0.12;
+    banquetBgImg.style.transform=`translateY(${offset}px)`;
+  }
+  requestAnimationFrame(onScrollParallax);
+}
+requestAnimationFrame(onScrollParallax);
+
+/* animated counters */
+const counters=document.querySelectorAll('.counter');
+const counterIO=new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      const el=entry.target, target=+el.dataset.target;
+      let cur=0; const step=Math.max(1,Math.ceil(target/60));
+      const tick=()=>{ cur+=step; if(cur>=target){ el.textContent=target; } else { el.textContent=cur; requestAnimationFrame(tick);} };
+      tick();
+      counterIO.unobserve(el);
+    }
+  });
+},{threshold:.6});
+counters.forEach(c=>counterIO.observe(c));
+
+/* room tabs */
+document.querySelectorAll('.room-tab').forEach(tab=>{
+  tab.addEventListener('click',()=>{
+    document.querySelectorAll('.room-tab').forEach(t=>t.classList.remove('active'));
+    document.querySelectorAll('.room-panel').forEach(p=>p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById('panel-'+tab.dataset.tab).classList.add('active');
+  });
+});
+
+/* faq accordion */
+document.querySelectorAll('.faq-item').forEach(item=>{
+  const a=item.querySelector('.faq-a');
+  if(item.classList.contains('open')) a.style.maxHeight=a.scrollHeight+'px';
+  item.querySelector('.faq-q').addEventListener('click',()=>{
+    const isOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i=>{i.classList.remove('open'); i.querySelector('.faq-a').style.maxHeight=null;});
+    if(!isOpen){ item.classList.add('open'); a.style.maxHeight=a.scrollHeight+'px'; }
+  });
+});
+
+/* testimonial carousel */
+const track=document.getElementById('testiTrack');
+let testiIndex=0;
+function testiSlide(dir){
+  const cardWidth=track.children[0].getBoundingClientRect().width+26;
+  const maxIndex = window.innerWidth<860 ? track.children.length-1 : track.children.length-3;
+  testiIndex=Math.min(Math.max(0,testiIndex+dir),Math.max(0,maxIndex));
+  track.style.transform=`translateX(-${testiIndex*cardWidth}px)`;
+}
+document.getElementById('testiNext').addEventListener('click',()=>testiSlide(1));
+document.getElementById('testiPrev').addEventListener('click',()=>testiSlide(-1));
+
+/* newsletter (demo only) */
+document.getElementById('newsForm').addEventListener('submit',(e)=>{
+  e.preventDefault();
+  e.target.querySelector('input').value='Thank you!';
+});
+
+/* ---- Three.js signature hex monogram ---- */
+(function(){
+  const canvas=document.getElementById('heroCanvas');
+  if(!canvas || !window.THREE) return;
+  const stage=canvas.parentElement;
+  const renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true});
+  const scene=new THREE.Scene();
+  const camera=new THREE.PerspectiveCamera(42, stage.clientWidth/stage.clientHeight, 0.1, 100);
+  camera.position.set(0,0,7);
+
+  function resize(){
+    const w=stage.clientWidth, h=stage.clientHeight;
+    renderer.setSize(w,h,false);
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+    camera.aspect=w/h; camera.updateProjectionMatrix();
+  }
+  resize();
+  window.addEventListener('resize',resize);
+
+  const brass=0xC9A15C, indigo=0x5A6E97;
+  const group=new THREE.Group();
+  scene.add(group);
+
+  // outer hex ring (wireframe extruded)
+  function hexShape(radius){
+    const shape=new THREE.Shape();
+    for(let i=0;i<6;i++){
+      const a=Math.PI/3*i - Math.PI/2;
+      const x=Math.cos(a)*radius, y=Math.sin(a)*radius;
+      i===0?shape.moveTo(x,y):shape.lineTo(x,y);
+    }
+    shape.closePath();
+    return shape;
+  }
+  const outerShape=hexShape(2.2);
+  const hole=hexShape(1.85); hole.holes=[];
+  const outerShapeWithHole=hexShape(2.2);
+  outerShapeWithHole.holes=[new THREE.Path(hole.getPoints())];
+  const ringGeo=new THREE.ExtrudeGeometry(outerShapeWithHole,{depth:0.32,bevelEnabled:true,bevelThickness:0.04,bevelSize:0.03,bevelSegments:2});
+  ringGeo.center();
+  const ringMat=new THREE.MeshStandardMaterial({color:brass,metalness:0.65,roughness:0.32,emissive:0x2a2011,emissiveIntensity:0.4});
+  const ringMesh=new THREE.Mesh(ringGeo,ringMat);
+  group.add(ringMesh);
+
+  // inner rotating hex plate (indigo) offset in depth, echoing the H/G monogram silhouette
+  const innerShape=hexShape(1.2);
+  const innerGeo=new THREE.ExtrudeGeometry(innerShape,{depth:0.14,bevelEnabled:true,bevelThickness:0.02,bevelSize:0.02,bevelSegments:2});
+  innerGeo.center();
+  const innerMat=new THREE.MeshStandardMaterial({color:indigo,metalness:0.4,roughness:0.5,emissive:0x141a2a,emissiveIntensity:0.3});
+  const innerMesh=new THREE.Mesh(innerGeo,innerMat);
+  innerMesh.position.z=0.5;
+  group.add(innerMesh);
+
+  // thin orbiting ring
+  const orbitGeo=new THREE.TorusGeometry(3,0.012,8,64);
+  const orbitMat=new THREE.MeshBasicMaterial({color:0x8C733F,transparent:true,opacity:0.5});
+  const orbitMesh=new THREE.Mesh(orbitGeo,orbitMat);
+  orbitMesh.rotation.x=Math.PI/2.4;
+  group.add(orbitMesh);
+
+  const keyLight=new THREE.DirectionalLight(0xffe9c7,2.2); keyLight.position.set(4,5,6); scene.add(keyLight);
+  const fillLight=new THREE.DirectionalLight(0x5A6E97,1.1); fillLight.position.set(-5,-2,3); scene.add(fillLight);
+  const ambient=new THREE.AmbientLight(0x30271a,1.1); scene.add(ambient);
+
+  let mouseX=0, mouseY=0;
+  window.addEventListener('mousemove',(e)=>{
+    mouseX=(e.clientX/window.innerWidth-0.5);
+    mouseY=(e.clientY/window.innerHeight-0.5);
+  });
+
+  let scrollFactor=0;
+  window.addEventListener('scroll',()=>{ scrollFactor=window.scrollY*0.0018; });
+
+  let t=0;
+  function animate(){
+    t+=0.006;
+    group.rotation.y += (mouseX*0.6 + t*0.35 - group.rotation.y)*0.04;
+    group.rotation.x += (mouseY*0.35 + Math.sin(t*0.6)*0.08 - group.rotation.x)*0.04;
+    innerMesh.rotation.z = -t*0.6;
+    orbitMesh.rotation.z += 0.0025;
+    group.position.y = Math.sin(t*0.8)*0.12 - scrollFactor;
+    renderer.render(scene,camera);
+    requestAnimationFrame(animate);
+  }
+  animate();
+})();
+</script>
+</body>
+</html>
