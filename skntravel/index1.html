@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKN Travel | Car rental and Koraput tours, Semiliguda</title>
+<meta name="claude:search" content="Website for SKN Travel, a car rental and tour service in Semiliguda. Visitors browse Koraput destinations, view a gallery, and call or WhatsApp to book. It has a parallax mountain banner and drifting particles.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef5f3;--card:#fff;--ink:#12283a;--soft:#48606c;--teal:#1f6468;--sun:#ffb627;--deep:#0f2f45;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0b1a24;--card:#132836;--ink:#e8f1f0;--soft:#a9bfc4;--teal:#7cc7c2}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0b1a24;--card:#132836;--ink:#e8f1f0;--soft:#a9bfc4;--teal:#7cc7c2}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 64px)}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0f2f45;z-index:10}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;line-height:1.1}
+h2{font-size:clamp(1.9rem,4.5vw,3rem);margin-bottom:.6rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:#0f2f45;color:#fff;display:flex;flex-wrap:wrap;gap:.4rem 1rem;justify-content:space-between;align-items:center;padding:.7rem 5vw}
+.logo{font-size:1.4rem;font-weight:800;color:var(--sun)}
+nav{display:flex;gap:1.1rem;overflow-x:auto;max-width:100%}
+nav a{color:#fff;text-decoration:none;font-size:.95rem;white-space:nowrap}
+nav a:hover{color:var(--sun)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.hero{position:relative;height:max(92vh,600px);overflow:hidden;background:linear-gradient(#143a5a,#4b7896 45%,#f7b977 75%,#ffd58a);color:#fff;text-align:center}
+.layer,.hero canvas{position:absolute;left:0;width:100%}
+.layer{bottom:0;height:60%;will-change:transform}
+.hero canvas{top:0;height:100%;pointer-events:none}
+.sun{position:absolute;left:68%;top:48%;width:110px;height:110px;border-radius:50%;background:#fff0b8;box-shadow:0 0 90px 40px #ffd37a99}
+.copy{position:relative;z-index:3;padding:9vh 5vw 0;text-shadow:0 2px 14px #0007}
+.copy h1{font-size:clamp(2.6rem,8vw,5.8rem);font-weight:800;margin-bottom:1rem}
+.copy p{max-width:36rem;margin:0 auto 1.6rem;font-size:1.15rem}
+.btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;background:var(--sun);color:#12283a;font:600 1rem Figtree,sans-serif;padding:.85rem 1.5rem;border:0;border-radius:40px;text-decoration:none;text-shadow:none;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 8px 20px #0004}
+.btn.alt{background:#fff}
+section{padding:5rem 5vw;max-width:1200px;margin:auto}
+.lead{color:var(--soft);max-width:40rem;margin-bottom:2rem}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2.5rem}
+.list{list-style:none}
+.list li{padding:.8rem 0;border-bottom:1px solid #7a9a9a55}
+.list b{display:block;color:var(--teal)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.2rem}
+.tile{border:0;background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden;text-align:left;font:inherit;cursor:pointer;transition:transform .3s}
+.tile:hover{transform:translateY(-6px)}
+.tile svg{display:block;width:100%;height:170px;transition:transform .6s}
+.tile:hover svg{transform:scale(1.08)}
+.tile div{position:relative;background:var(--card);padding:1rem 1.2rem}
+.tile p{color:var(--soft);font-size:.95rem}
+.band{background-color:#123b40;background-image:linear-gradient(#0f2f45cc,#1f6468cc),repeating-radial-gradient(circle at 20% 120%,#2f7a6e 0 30px,#1b5258 31px 60px);background-attachment:fixed;color:#fff;text-align:center;padding:6rem 5vw}
+.band p{margin-bottom:1.5rem}
+blockquote{background:var(--card);padding:1.5rem;border-radius:4px 22px 22px 22px}
+blockquote footer{margin-top:.8rem;color:var(--teal);font-weight:600}
+.book{background:var(--card);padding:1.5rem;border-radius:20px;display:grid;gap:.8rem}
+label{display:grid;gap:.25rem;font-weight:600}
+input,select{font:inherit;padding:.65rem;border-radius:10px;border:1px solid #7a9a9a;background:var(--bg);color:var(--ink);width:100%}
+.phone{display:block;font:800 clamp(1.7rem,5vw,2.6rem) "Bricolage Grotesque",sans-serif;color:var(--teal);text-decoration:none}
+.end{background:#0f2f45;color:#fff;text-align:center;padding:2rem 5vw 5rem}
+.float{position:fixed;right:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:8}
+dialog{margin:auto;width:min(640px,92vw);border:0;border-radius:18px;overflow:hidden;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#000b}
+dialog svg{width:100%;height:auto;display:block}
+dialog div{padding:1rem 1.2rem}
+.rv{transition:opacity .8s,transform .8s}
+.rv.off{opacity:0;transform:translateY(30px)}
+@media (max-width:600px){nav{width:100%}section{padding:3.5rem 5vw}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.band{background-attachment:scroll}}
+</style>
+</head>
+<body>
+<header><span class="logo">SKN Travel</span>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#places">Destinations</a><a href="#gallery">Gallery</a><a href="#reviews">Testimonials</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero" id="home">
+<div class="sun layer" data-s=".55" style="left:68%;bottom:auto;width:110px;height:110px"></div>
+<svg class="layer" data-s=".35" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#6b8fa3" d="M0 250L160 130 300 220 500 60 690 230 880 120 1050 210 1200 140V500H0Z"/></svg>
+<svg class="layer" data-s=".2" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#2f6f73" d="M0 320Q180 190 360 300T720 290Q920 180 1200 300V500H0Z"/></svg>
+<svg class="layer" data-s=".06" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><path fill="#143f35" d="M0 390Q250 300 520 390T1200 360V500H0Z"/><path fill="none" stroke="#e9d9ae" stroke-width="14" d="M520 500C800 450 420 420 700 372"/></svg>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="copy"><h1>See Koraput,<br>one hill road at a time</h1>
+<p>Car rental and complete tour packages from Semiliguda to Deomali, Duduma, Gupteswar and beyond.</p>
+<div class="btns"><a class="btn" href="tel:+916370906742">Call 6370906742</a><a class="btn alt" href="#contact">Plan my trip</a></div></div>
+</div>
+
+<section id="about" class="two rv">
+<div><h2>Your local travel partner in Semiliguda</h2>
+<p class="lead">SKN Travel puts the car, the driver and the route together, so you can simply look out of the window. Come with family, friends or a tour group and tell us how many days you have.</p></div>
+<ul class="list"><li><b>Car with driver</b>For day trips, outstation travel and pickups.</li><li><b>Tour packages</b>Several sights combined into one comfortable route.</li><li><b>Family and group trips</b>Ask us for a vehicle that fits your party.</li></ul>
+</section>
+
+<section id="places" class="rv"><h2>Where we take you</h2><p class="lead">Tap a place to see it larger. Ask us about road and weather conditions before you travel.</p><div class="grid" id="cards"></div></section>
+
+<div class="band"><h2>Waterfalls after the rains, mist in winter</h2><p>Tell us your dates and we will suggest a route.</p><a class="btn" href="tel:+918763474778">Call 8763474778</a></div>
+
+<section id="gallery" class="rv"><h2>Gallery</h2><p class="lead">Illustrated views of the region. Real trip photos can go here.</p><div class="grid" id="gal"></div></section>
+
+<section id="reviews" class="rv"><h2>Testimonials</h2><p class="lead">Sample reviews to show the layout. Replace them with words from your own guests.</p>
+<div class="grid">
+<blockquote>“The driver knew the best time to reach Deomali. We had the view almost to ourselves.”<footer>Sample guest, family trip</footer></blockquote>
+<blockquote>“Clean car, on-time pickup and an easy plan for two days.”<footer>Sample guest, weekend tour</footer></blockquote>
+<blockquote>“Gupteswar and Duduma were arranged without any hassle.”<footer>Sample guest, group outing</footer></blockquote>
+</div></section>
+
+<section id="contact" class="two rv">
+<div><h2>Book your ride</h2><p class="lead">Call us, or fill in the details and send them on WhatsApp.</p>
+<a class="phone" href="tel:+916370906742">6370906742</a><a class="phone" href="tel:+918763474778">8763474778</a>
+<p>SKN Travel, Semiliguda, Koraput district, Odisha</p></div>
+<div class="book">
+<label>Your name<input id="n" autocomplete="name"></label>
+<label>Destination<select id="d"></select></label>
+<label>Travel date<input id="t" type="date"></label>
+<label>Travellers<input id="p" type="number" min="1" value="2"></label>
+<a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/916370906742">Send on WhatsApp</a>
+</div></section>
+
+<div class="end"><span class="logo">SKN Travel</span><p>Car rental and tours from Semiliguda</p></div>
+<a class="btn float" href="tel:+916370906742">📞 Call now</a>
+<dialog id="box"><div id="big"></div><div><button class="btn" id="x">Close</button></div></dialog>
+
+<script>
+const $=s=>document.querySelector(s);
+const scene=(sky,hill,kind)=>`<svg viewBox="0 0 300 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="170" fill="${sky}"/><circle cx="235" cy="40" r="18" fill="#fff0b8"/><path d="M0 110L70 45 130 100 200 55 300 115V170H0Z" fill="${hill}" opacity=".65"/><path d="M0 125Q80 85 160 125T300 115V170H0Z" fill="${hill}"/>${
+kind=='fall'?'<path d="M135 108h26l12 62h-50Z" fill="#e8fbff"/>':
+kind=='cave'?'<path d="M105 170v-35a45 45 0 0 1 90 0v35Z" fill="#241c22"/><path d="M138 170v-22a12 14 0 0 1 24 0v22Z" fill="#d9a15c"/>':
+kind=='water'?'<path d="M0 135H300V170H0Z" fill="#69b7c9"/><path d="M40 148h60M170 158h80" stroke="#fff" stroke-width="3"/>':
+kind=='meadow'?'<path d="M0 148Q150 120 300 150V170H0Z" fill="#b5c95a"/>':
+'<path d="M150 170C220 140 90 135 165 105" fill="none" stroke="#f1e2b6" stroke-width="7"/>'}</svg>`;
+const places=[
+['Deomali','Odisha’s highest peak, with wide views across the Eastern Ghats.','#8fc7e8','#2f6f57','road'],
+['Kalyamali','Open, rolling hilltops for a quiet picnic and long walks.','#f6c98f','#5d7f3a','meadow'],
+['Duduma Falls','A tall, roaring fall on the Machkund river at the Andhra border.','#a9cfe0','#2b5f50','fall'],
+['Rani Duduma','A scenic waterfall stop set among green hills.','#c4e2d8','#3b7a4e','fall'],
+['Gupteswar','A revered cave shrine of Lord Shiva amid forest.','#e9b7a0','#3c5b45','cave'],
+['Kolab Reservoir','Calm water and hill reflections, lovely near sunset.','#f3b279','#37606a','water']];
+places.forEach(([n,t,s,h,k])=>{
+ const b=document.createElement('button');b.className='tile';b.innerHTML=scene(s,h,k)+`<div><h3>${n}</h3><p>${t}</p></div>`;
+ b.onclick=()=>show(s,h,k,n);$('#cards').append(b);$('#d').add(new Option(n))});
+$('#d').add(new Option('Full Koraput tour'));
+[['Dawn over the ridges','#f7b977','#3b5e7a','road'],['Monsoon cascade','#8aa9b8','#1f5a45','fall'],['Evening on the water','#e88f78','#46506e','water'],['Winter meadows','#d6e6ee','#6f8f5a','meadow']].forEach(([n,s,h,k])=>{
+ const b=document.createElement('button');b.className='tile';b.innerHTML=scene(s,h,k)+`<div><h3>${n}</h3></div>`;b.onclick=()=>show(s,h,k,n);$('#gal').append(b)});
+function show(s,h,k,n){$('#big').innerHTML=scene(s,h,k)+`<h3>${n}</h3>`;$('#box').showModal()}
+$('#x').onclick=()=>$('#box').close();
+function link(){$('#wa').href='https://wa.me/916370906742?text='+encodeURIComponent(`Hello SKN Travel, I am ${$('#n').value||'planning a trip'}. Destination: ${$('#d').value}. Date: ${$('#t').value||'to be decided'}. Travellers: ${$('#p').value}.`)}
+document.querySelectorAll('.book input,.book select').forEach(e=>e.oninput=link);link();
+
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){
+ addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight*1.3)document.querySelectorAll('[data-s]').forEach(e=>e.style.transform=`translateY(${y*e.dataset.s}px)`)},{passive:true});
+ const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('off');io.unobserve(e.target)}}),{rootMargin:'0px 0px -60px'});
+ document.querySelectorAll('.rv').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('off');io.observe(e)}});
+}
+const c=$('#fx'),g=c.getContext('2d');let W,H,P=[],mx=-999,my=-999;
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(110,W/10|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2.5+.8,v:Math.random()*.4+.1,a:Math.random()*6}))}
+function draw(){g.clearRect(0,0,W,H);for(const p of P){p.y-=p.v;p.a+=.01;p.x+=Math.sin(p.a)*.3;const dx=p.x-mx,dy=p.y-my,d=Math.hypot(dx,dy);if(d<90&&d){p.x+=dx/d*2;p.y+=dy/d*2}if(p.y<-5){p.y=H+5;p.x=Math.random()*W}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fillStyle='rgba(255,236,170,.75)';g.fill()}if(!calm)requestAnimationFrame(draw)}
+c.parentElement.onpointermove=e=>{const r=c.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top};
+addEventListener('resize',()=>{size();if(calm)draw()});size();draw();
+</script>
+</body>
+</html>

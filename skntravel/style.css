@@ -1,0 +1,70 @@
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background-color: #faf6f0;
+  color: #0c1c1e;
+  overflow-x: hidden;
+}
+.font-editorial {
+  font-family: "Playfair Display", Georgia, serif;
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.parallax-layer {
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+.soft-card {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+.soft-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 24px 40px -15px rgba(12, 28, 30, 0.16);
+}
+.modal-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-panel {
+  transform: scale(0.95) translateY(10px);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.modal-backdrop.open .modal-panel {
+  transform: scale(1) translateY(0);
+}
+#toast-v2 {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .parallax-layer {
+    transform: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}

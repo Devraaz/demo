@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SKN Travel | Car rental in Semiliguda for Koraput tours</title>
+<meta name="claude:search" content="Car rental website for SKN Travel in Semiliguda. Visitors pick a vehicle, see rental services and Koraput tour routes, and book by phone or WhatsApp. It has an animated car on a mountain road with parallax and particles.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f4f5;--card:#fff;--ink:#161d24;--soft:#53616c;--y:#ffc400;--road:#161d24;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0e1317;--card:#1b232b;--ink:#eef2f4;--soft:#a6b4be}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0e1317;--card:#1b232b;--ink:#eef2f4;--soft:#a6b4be}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 Barlow,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--road);z-index:10}
+h1,h2,h3,.logo,.big{font-family:"Barlow Condensed",system-ui,sans-serif;line-height:1.05}
+h2{font-size:clamp(2.2rem,5vw,3.4rem);margin-bottom:1.5rem}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--road);color:#fff;display:flex;flex-wrap:wrap;gap:.3rem 1rem;justify-content:space-between;align-items:center;padding:.6rem 5vw}
+.logo{font-size:1.7rem;font-weight:800;color:var(--y)}
+.logo small{color:#fff;font:600 .85rem Barlow,sans-serif;margin-left:.5rem}
+nav{display:flex;gap:1.1rem;overflow-x:auto;max-width:100%}
+nav a{color:#fff;text-decoration:none;white-space:nowrap}
+nav a:hover{color:var(--y)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #2e90ff;outline-offset:2px}
+.hero{position:relative;height:max(88vh,640px);overflow:hidden;background:linear-gradient(#102a4c,#c95f4a 62%,#ffc86b);color:#fff}
+.layer,.hero canvas{position:absolute;left:0;bottom:0;width:100%}
+.hills{height:58%}
+.hero canvas{height:100%;pointer-events:none}
+.copy{position:relative;z-index:3;padding:6vh 5vw;text-shadow:0 2px 12px #0008}
+h1{font-size:clamp(3rem,9vw,6.5rem);font-weight:800;margin-bottom:.8rem}
+.copy p{max-width:32rem;margin-bottom:1.4rem;font-size:1.2rem}
+.btn{display:inline-block;background:var(--y);color:#161d24;font:600 1.05rem Barlow,sans-serif;padding:.8rem 1.5rem;border:0;border-radius:6px;text-decoration:none;text-shadow:none;cursor:pointer;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.btn.w{background:#fff;margin-left:.4rem}
+.road{position:absolute;bottom:0;left:0;right:0;height:17%;background:#232a31}
+.road::after{content:"";position:absolute;left:0;right:0;top:55%;height:6px;background:repeating-linear-gradient(90deg,var(--y) 0 50px,transparent 50px 90px);animation:dash .5s linear infinite}
+@keyframes dash{to{background-position:-90px 0}}
+.ride{position:absolute;right:6vw;bottom:5%;width:min(540px,78vw);z-index:2;animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(3px)}}
+.wh{animation:spin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.book{position:relative;z-index:4;max-width:1100px;margin:-2rem 4vw 0;background:var(--card);border-top:6px solid var(--y);border-radius:10px;box-shadow:0 14px 34px #0004;padding:1.2rem;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;align-items:end}
+@media(min-width:1180px){.book{margin-inline:auto}}
+label{display:grid;gap:.2rem;font-weight:600;font-size:.95rem}
+input,select{font:inherit;width:100%;padding:.6rem;border:1px solid #8a99a5;border-radius:6px;background:var(--bg);color:var(--ink)}
+.book .btn{text-align:center}
+section{padding:5rem 5vw 0;max-width:1200px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:1.2rem}
+.card{background:var(--card);border-radius:10px;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-6px);box-shadow:0 14px 28px #0003}
+.card>svg{display:block;width:100%;height:auto;background:linear-gradient(#cfe4ee,#eef5f6 70%,#59646d 70%)}
+.card div{padding:1rem 1.2rem 1.3rem}
+.card h3{font-size:1.7rem}
+.card p{color:var(--soft);margin-bottom:.7rem}
+.strip{background:var(--card);border-left:6px solid var(--y);padding:1rem 1.2rem;border-radius:6px}
+.strip h3{font-size:1.5rem}
+.band{margin-top:5rem;padding:5rem 5vw;text-align:center;color:#fff;background:linear-gradient(#161d24d9,#161d24d9),repeating-linear-gradient(115deg,#394652 0 60px,#232a31 60px 120px) fixed}
+.route{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.route span{border:1px solid #8a99a5;border-radius:30px;padding:.1rem .7rem;font-size:.95rem}
+blockquote{background:var(--card);padding:1.4rem;border-radius:10px}
+blockquote footer{margin-top:.6rem;font-weight:600}
+.big{display:block;font-size:clamp(2.2rem,7vw,3.6rem);font-weight:800;color:var(--ink);text-decoration:none}
+.end{background:var(--road);color:#fff;text-align:center;padding:2rem 5vw 5rem;margin-top:5rem}
+.float{position:fixed;right:1rem;bottom:0;margin-bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 6px 18px #0006}
+.rv{transition:opacity .7s,transform .7s}.rv.off{opacity:0;transform:translateY(30px)}
+@media(max-width:600px){nav{width:100%}.hero{height:700px}.ride{right:2vw;width:94vw}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header><span class="logo">SKN Travel<small>Car rental</small></span>
+<nav><a href="#home">Home</a><a href="#fleet">Our cars</a><a href="#services">Services</a><a href="#tours">Tours</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#reviews">Testimonials</a><a href="#contact">Contact</a></nav></header>
+
+<div class="hero" id="home">
+<svg class="layer hills" data-s=".3" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#4d4a6b" d="M0 220L170 90 320 200 520 40 720 210 900 100 1060 190 1200 110V400H0Z"/></svg>
+<svg class="layer hills" data-s=".12" viewBox="0 0 1200 400" preserveAspectRatio="none" aria-hidden="true"><path fill="#1d4a42" d="M0 290Q200 160 400 270T800 260T1200 270V400H0Z"/></svg>
+<div class="road"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="copy"><h1>Car rental<br>in Semiliguda</h1>
+<p>Cars with drivers for local rides, outstation trips and Koraput sightseeing.</p>
+<a class="btn" href="tel:+916370906742">Call 6370906742</a><a class="btn w" href="#fleet">See our cars</a></div>
+<svg class="ride" viewBox="0 0 320 150" role="img" aria-label="Yellow SUV driving"></svg>
+</div>
+
+<div class="book">
+<label>Trip type<select id="k"><option>Local ride</option><option>Outstation</option><option>Sightseeing tour</option><option>Airport or station pickup</option><option>Wedding or event</option></select></label>
+<label>Vehicle<select id="v"></select></label>
+<label>Pickup place<input id="f" placeholder="Semiliguda"></label>
+<label>Going to<input id="d" placeholder="Deomali"></label>
+<label>Date<input id="t" type="date"></label>
+<a class="btn" id="wa" target="_blank" rel="noopener" href="https://wa.me/916370906742">Book on WhatsApp</a>
+</div>
+
+<section id="fleet" class="rv"><h2>Choose your car</h2><div class="grid" id="cars"></div></section>
+
+<section id="services" class="rv"><h2>Rental services</h2><div class="grid">
+<div class="strip"><h3>Local rides</h3><p>Errands and visits around Semiliguda, Sunabeda and Koraput.</p></div>
+<div class="strip"><h3>Outstation trips</h3><p>One-way or return journeys with a driver.</p></div>
+<div class="strip"><h3>Airport and station pickup</h3><p>Tell us your arrival time and we meet you there.</p></div>
+<div class="strip"><h3>Weddings and events</h3><p>Vehicles for guests and family functions.</p></div></div></section>
+
+<div class="band"><h2>Ready to hit the road?</h2><a class="btn" href="tel:+918763474778">Call 8763474778</a></div>
+
+<section id="tours" class="rv"><h2>Tour packages by car</h2><div class="grid">
+<div class="card"><div><h3>Hills day trip</h3><p>Big views and open meadows.</p><p class="route"><span>Deomali</span><span>Kalyamali</span></p><a class="btn" href="tel:+916370906742">Ask for fare</a></div></div>
+<div class="card"><div><h3>Waterfall drive</h3><p>Best after the monsoon.</p><p class="route"><span>Duduma</span><span>Rani Duduma</span></p><a class="btn" href="tel:+916370906742">Ask for fare</a></div></div>
+<div class="card"><div><h3>Temple and lake tour</h3><p>A cave shrine and calm water.</p><p class="route"><span>Gupteswar</span><span>Kolab Reservoir</span></p><a class="btn" href="tel:+916370906742">Ask for fare</a></div></div></div></section>
+
+<section id="about" class="rv"><h2>About SKN Travel</h2><p>We are a car rental and tour service based in Semiliguda, Koraput. Book just the car for a short ride, or hand us the whole trip: vehicle, driver and route.</p></section>
+
+<section id="gallery" class="rv"><h2>Gallery</h2><div class="grid" id="gal"></div></section>
+
+<section id="reviews" class="rv"><h2>Testimonials</h2><p style="margin-bottom:1rem">Sample reviews, to be replaced with real guest feedback.</p><div class="grid">
+<blockquote>“Car came on time and the driver knew every turn to Deomali.”<footer>Sample guest</footer></blockquote>
+<blockquote>“Comfortable SUV for our family trip to Gupteswar.”<footer>Sample guest</footer></blockquote>
+<blockquote>“Easy booking for our station pickup.”<footer>Sample guest</footer></blockquote></div></section>
+
+<section id="contact" class="rv"><h2>Call to book</h2><a class="big" href="tel:+916370906742">6370906742</a><a class="big" href="tel:+918763474778">8763474778</a><p>SKN Travel, Semiliguda, Koraput district, Odisha</p></section>
+
+<div class="end"><span class="logo">SKN Travel</span><p>Car rental and tours</p></div>
+<a class="btn float" href="tel:+916370906742">📞 Call now</a>
+
+<script>
+const $=s=>document.querySelector(s);
+const wheel=x=>`<circle cx="${x}" cy="119" r="23" fill="#14181c"/><circle cx="${x}" cy="119" r="19" fill="none" stroke="#333b42" stroke-width="2"/><g class="wh"><circle cx="${x}" cy="119" r="15" fill="#d9e0e5" stroke="#7d8a94" stroke-width="2"/>${[0,72,144,216,288].map(a=>`<path d="M${x-2} 116L${x-3} 106h6L${x+2} 116Z" fill="#6d7a85" transform="rotate(${a} ${x} 119)"/>`).join('')}<circle cx="${x}" cy="119" r="4" fill="#3d474f"/></g>`;
+const low='V112Q298 120 288 120H268A28 28 0 0 0 212 120H108A28 28 0 0 0 52 120';
+const shapes={
+hatch:{b:`M38 120C31 117 30 108 31 96L34 80Q40 68 54 62C68 44 84 38 108 37H164C186 38 198 50 220 70L268 79C290 83 298 92 298 104${low}Z`,g:'M64 68C76 50 88 44 108 44H136V69ZM144 44H164C180 45 192 55 208 70L144 69Z',d:[72,140,208],m:208,r:33,f:296},
+sedan:{b:`M22 120C16 116 16 100 20 90Q26 82 66 79C90 60 108 45 136 45H170C194 46 210 62 232 76C264 80 298 87 300 101${low}Z`,g:'M82 77C100 61 116 52 137 52H149V77ZM157 52H170C189 53 202 64 219 77H157Z',d:[90,153,218],m:218,r:19,f:298},
+suv:{b:`M28 120C24 116 24 106 25 92L30 56Q33 36 56 35H172C190 36 202 52 224 71L278 79Q298 84 298 102${low}Z`,g:'M39 69L42 50Q44 43 54 43H86V69ZM94 43H140V69H94ZM148 43H171C184 44 195 57 210 69H148Z',d:[90,144,212],m:212,r:27,f:296},
+van:{b:`M24 120C20 118 20 112 20 104V32Q20 18 36 18H226C246 19 256 36 266 57L278 76Q299 83 299 102${low}Z`,g:'M30 30H66V66H30ZM72 30H108V66H72ZM114 30H150V66H114ZM156 30H192V66H156ZM200 30H228C242 31 250 48 263 70H200Z',d:[111,153,197],m:258,r:22,f:297}};
+const car=(type,color)=>{const s=shapes[type];return`<ellipse cx="160" cy="142" rx="142" ry="6" fill="#0005"/><path d="${s.b}" fill="${color}" stroke="#1b252d" stroke-width="2"/><path d="M108 108H212V120H108Z" fill="#222a31"/><path d="${s.g}" fill="#2b4a66" stroke="#141c23" stroke-width="3" stroke-linejoin="round"/><path d="${s.g}" fill="#fff" opacity=".12" transform="translate(0 -1)"/><path d="M${s.r+12} 86H${s.f-30}" stroke="#fff" stroke-width="3" opacity=".45" stroke-linecap="round"/>${s.d.map(x=>`<path d="M${x} 74V108" stroke="#0006" stroke-width="1.5"/>`).join('')}<path d="M${s.d[0]+12} 83h13M${s.d[1]+12} 83h13" stroke="#1b252d" stroke-width="3.5" stroke-linecap="round"/><path d="M${s.m-4} 72q2-11 14-8 4 2 2 9Z" fill="${color}" stroke="#1b252d" stroke-width="2"/><path d="M${s.f-17} 89q13 1 15 10h-11Z" fill="#fff6c2" stroke="#56626c"/><rect x="${s.r}" y="87" width="6" height="15" rx="2" fill="#e0262e"/><path d="M${s.f-19} 111H${s.f}M${s.r-6} 111h18" stroke="#222a31" stroke-width="7" stroke-linecap="round"/><path d="M50 120A30 30 0 0 1 110 120M210 120A30 30 0 0 1 270 120" fill="none" stroke="#222a31" stroke-width="5"/>${wheel(80)}${wheel(240)}`};
+$('.ride').innerHTML=car('suv','#ffc400');
+const svg=(t,c)=>`<svg viewBox="0 0 320 150" aria-hidden="true">${car(t,c)}</svg>`;
+[['Hatchback','hatch','#e2483d','4 seats. Handy for local rides.'],['Sedan','sedan','#e9edf0','4 seats and a boot for luggage.'],['SUV','suv','#2f6fd0','6 to 7 seats. Suits hill roads.']].forEach(([n,t,c,d])=>{
+ $('#v').add(new Option(n));
+ const e=document.createElement('div');e.className='card';e.innerHTML=svg(t,c)+`<div><h3>${n}</h3><p>${d}</p><button class="btn">Book this car</button></div>`;
+ e.querySelector('button').onclick=()=>{$('#v').value=n;link();$('.book').scrollIntoView({block:'center'})};$('#cars').append(e)});
+const view=(sky,hill,extra)=>`<svg viewBox="0 0 320 200" aria-hidden="true"><rect width="320" height="200" fill="${sky}"/><path d="M0 130L80 55 150 120 220 65 320 130V200H0Z" fill="${hill}"/>${extra}</svg>`;
+const onRoad=(t,c)=>`<path d="M0 170H320V200H0Z" fill="#232a31"/><g transform="translate(65 85) scale(.65)">${car(t,c)}</g>`;
+[['Road trip to Deomali','#9fd0ef','#2f6f57',onRoad('suv','#e2483d')],['Sunset highway drive','#f5a66b','#4d4a6b',onRoad('sedan','#e9edf0')],['Family drive in the hills','#cbe6df','#4d7a46',onRoad('hatch','#ffc400')],['Duduma falls','#a9cfe0','#1d4a42','<path d="M140 115h30l18 85h-70Z" fill="#eefcff"/>'],['Gupteswar cave','#e9b7a0','#3c5b45','<path d="M110 200v-40a50 50 0 0 1 100 0v40Z" fill="#241c22"/>'],['Kolab waters','#f3c58f','#37606a','<path d="M0 150H320V200H0Z" fill="#69b7c9"/>']].forEach(([n,s,h,x])=>{
+ const e=document.createElement('div');e.className='card';e.innerHTML=view(s,h,x)+`<div><h3>${n}</h3></div>`;$('#gal').append(e)});
+function link(){$('#wa').href='https://wa.me/916370906742?text='+encodeURIComponent(`Hello SKN Travel, I want to book. Trip: ${$('#k').value}. Vehicle: ${$('#v').value}. Pickup: ${$('#f').value||'Semiliguda'}. Going to: ${$('#d').value||'to be decided'}. Date: ${$('#t').value||'to be decided'}.`)}
+document.querySelectorAll('.book input,.book select').forEach(e=>e.oninput=link);link();
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!calm){
+ addEventListener('scroll',()=>{if(scrollY<innerHeight*1.3)document.querySelectorAll('[data-s]').forEach(e=>e.style.transform=`translateY(${scrollY*e.dataset.s}px)`)},{passive:true});
+ const io=new IntersectionObserver(a=>a.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('off');io.unobserve(e.target)}}));
+ document.querySelectorAll('.rv').forEach(e=>{if(e.getBoundingClientRect().top>innerHeight){e.classList.add('off');io.observe(e)}});
+}
+const c=$('#fx'),g=c.getContext('2d');let W,H,P=[];
+function size(){W=c.width=c.offsetWidth;H=c.height=c.offsetHeight;P=Array.from({length:Math.min(100,W/10|0)},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*2+.7,v:Math.random()*1.5+.4}))}
+function draw(){g.clearRect(0,0,W,H);g.fillStyle='#fff3c4aa';for(const p of P){p.x-=p.v;p.y-=p.v*.1;if(p.x<0){p.x=W;p.y=Math.random()*H}g.beginPath();g.arc(p.x,p.y,p.r,0,7);g.fill()}if(!calm)requestAnimationFrame(draw)}
+addEventListener('resize',()=>{size();if(calm)draw()});size();draw();
+</script>
+</body>
+</html>

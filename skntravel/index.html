@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SKN Travel | Koraput Highland Tours &amp; Car Rental — Semiliguda</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+          colors: {
+            forest: {
+              950: '#071112',
+              900: '#0C1C1E',
+              800: '#132B2E',
+              700: '#1B3D41',
+            },
+            sand: {
+              50: '#FAF6F0',
+              100: '#F3ECE1',
+              200: '#E6DAC8',
+            },
+            saffron: {
+              400: '#FBBF24',
+              500: '#E58E1A',
+              600: '#C9730C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  
+</head>
+<body class="antialiased selection:bg-saffron-400 selection:text-forest-950">
+
+  <!-- FLOATING PILL NAVBAR -->
+  <header class="fixed top-3 left-0 right-0 z-40 px-3 sm:px-6">
+    <div class="max-w-7xl mx-auto bg-forest-950/85 backdrop-blur-xl border border-white/15 rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4 shadow-2xl">
+      <a href="#home" class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-xl bg-white p-0.5 overflow-hidden flex items-center justify-center">
+         <img src="./images/logo.png" alt="Logo">
+        </div>
+        <div>
+          <span class="block font-editorial font-bold text-white text-lg leading-none">SKN Travel</span>
+          <span class="block text-[10px] tracking-[0.2em] uppercase text-saffron-400 mt-1">Semiliguda &bull; Odisha</span>
+        </div>
+      </a>
+
+      <nav class="hidden lg:flex items-center gap-6 text-xs font-semibold tracking-wide text-slate-200 uppercase" aria-label="Main navigation">
+        <a href="#home" class="hover:text-saffron-400 transition-colors">Home</a>
+        <a href="#about" class="hover:text-saffron-400 transition-colors">About</a>
+        <a href="#packages" class="hover:text-saffron-400 transition-colors">Packages</a>
+        <a href="#fleet" class="hover:text-saffron-400 transition-colors">Fleet</a>
+        <a href="#gallery" class="hover:text-saffron-400 transition-colors">Gallery</a>
+        <a href="#testimonials" class="hover:text-saffron-400 transition-colors">Reviews</a>
+        <a href="#contact" class="hover:text-saffron-400 transition-colors">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20would%20like%20to%20book%20a%20car%20from%20Semiliguda." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>WhatsApp</span>
+        </a>
+        <a href="tel:+916370906742" class="inline-flex items-center gap-1.5 bg-saffron-500 hover:bg-saffron-400 text-forest-950 text-xs font-bold px-3.5 py-2 rounded-xl transition-colors">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span class="hidden md:inline">6370906742</span>
+          <span class="md:hidden">Call</span>
+        </a>
+        <button type="button" id="v2-menu-btn" aria-label="Toggle menu" aria-expanded="false" class="lg:hidden p-2 rounded-xl bg-white/10 text-white hover:bg-white/20">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="v2-mobile-menu" class="hidden lg:hidden max-w-7xl mx-auto mt-2 bg-forest-950/95 backdrop-blur-xl border border-white/15 rounded-2xl p-4 space-y-1.5 text-sm font-semibold text-white shadow-2xl">
+      <a href="#home" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Home</a>
+      <a href="#about" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">About Us</a>
+      <a href="#packages" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Tour Packages</a>
+      <a href="#fleet" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Our Fleet</a>
+      <a href="#gallery" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Gallery</a>
+      <a href="#testimonials" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Testimonials</a>
+      <a href="#contact" class="v2-mob-link block px-3 py-2 rounded-lg hover:bg-white/10">Contact</a>
+      <div class="pt-2 border-t border-white/10 grid grid-cols-2 gap-2">
+        <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20want%20to%20book%20a%20car." target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 bg-emerald-600 py-2.5 rounded-xl text-xs font-bold">
+          <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+        </a>
+        <a href="tel:+918763474778" class="flex items-center justify-center gap-1.5 bg-saffron-500 text-forest-950 py-2.5 rounded-xl text-xs font-bold">
+          <i data-lucide="phone" class="w-4 h-4"></i> 8763474778
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- EDITORIAL PARALLAX HERO + CONSTELLATION PARTICLES -->
+  <section id="home" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden bg-forest-950 text-white">
+    <div id="v2-hero-bg" class="parallax-layer absolute inset-0 w-full h-[125%] -top-[12%]">
+      <img 
+          src="./images/cars_street.png" 
+          alt="Deomali" 
+          class="w-full h-full min-h-[100dvh] object-cover object-left"
+        />
+      <div class="absolute inset-0 bg-gradient-to-b from-forest-950/80 via-forest-950/55 to-forest-950"></div>
+    </div>
+
+    <!-- Interactive Constellation Particle Canvas -->
+    <canvas id="v2-hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 w-full grid lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-saffron-500/15 border border-saffron-400/35 text-saffron-400 text-xs font-semibold tracking-wider uppercase">
+          <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+          <span>Semiliguda &bull; Koraput Highland Tours</span>
+        </div>
+
+        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-bold leading-[1.06] tracking-tight">
+          Journey Beyond the <em class="text-saffron-400 not-italic">Clouds</em> of Koraput
+        </h1>
+
+        <p class="text-slate-200 text-base sm:text-lg max-w-xl leading-relaxed">
+          Handcrafted road trips from <strong>Semiliguda</strong> to Deomali’s misty summit, Kalyamali’s ridges, Rani Duduma’s 8-tiered falls, and Gupteswar’s sacred caves — driven by local ghat specialists.
+        </p>
+
+        <!-- Primary Action Row -->
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20would%20like%20to%20plan%20a%20Koraput%20tour%20from%20Semiliguda." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl shadow-lg shadow-emerald-600/30 transition-all active:scale-95">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+            <span>Book on WhatsApp</span>
+          </a>
+          <a href="tel:+916370906742" class="inline-flex items-center gap-2 bg-saffron-500 hover:bg-saffron-400 text-forest-950 font-bold px-6 py-3.5 rounded-xl shadow-lg transition-all active:scale-95">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span>Call 6370906742</span>
+          </a>
+          <a href="tel:+918763474778" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold px-5 py-3.5 rounded-xl transition-all">
+            <i data-lucide="phone" class="w-4 h-4 text-saffron-400"></i>
+            <span>8763474778</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Instant WhatsApp Trip Card -->
+      <div class="lg:col-span-5">
+        <div class="bg-forest-900/80 backdrop-blur-xl border border-white/15 rounded-3xl p-6 sm:p-7 shadow-2xl space-y-4">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3.5">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-widest text-saffron-400">Quick Dispatch</p>
+              <h2 class="font-editorial text-2xl font-bold text-white">Plan Your Ride</h2>
+            </div>
+            <i data-lucide="compass" class="w-7 h-7 text-saffron-400"></i>
+          </div>
+
+          <form id="hero-quick-form" class="space-y-3" novalidate>
+            <div>
+              <label for="hq-dest" class="block text-xs font-semibold text-slate-300 mb-1">Where are we heading?</label>
+              <select id="hq-dest" class="w-full bg-forest-950/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:ring-2 focus:ring-saffron-400">
+                <option value="Deomali Peak Sunrise Tour">Deomali Peak Sunrise (~41 km)</option>
+                <option value="Rani Duduma Waterfall">Rani Duduma Waterfall (~24 km)</option>
+                <option value="Kalyamali Hilltop & Kolab">Kalyamali Hilltop &amp; Kolab</option>
+                <option value="Gupteswar Cave & Sabari Valley">Gupteswar Cave (~99 km)</option>
+                <option value="Complete Koraput Circuit">Complete Koraput Circuit (2N/3D)</option>
+              </select>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label for="hq-car" class="block text-xs font-semibold text-slate-300 mb-1">Car Type</label>
+                <select id="hq-car" class="w-full bg-forest-950/90 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white">
+                  <option value="AC Sedan">AC Sedan</option>
+                  <option value="AC SUV (Ertiga/Bolero)">AC SUV</option>
+                  <option value="Innova Crysta">Innova Crysta</option>
+                  <option value="Tempo Traveller">Tempo Traveller</option>
+                </select>
+              </div>
+              <div>
+                <label for="hq-date" class="block text-xs font-semibold text-slate-300 mb-1">Travel Date *</label>
+                <input id="hq-date" type="date" required class="w-full bg-forest-950/90 border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white" />
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <input id="hq-name" type="text" required placeholder="Your Name *" class="w-full bg-forest-950/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400" />
+              <input id="hq-phone" type="tel" required placeholder="Mobile No. *" class="w-full bg-forest-950/90 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-400" />
+            </div>
+            <div id="hq-err" class="hidden text-xs text-red-300 bg-red-950/60 border border-red-400/30 rounded-lg px-3 py-2"></div>
+            <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2 text-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Send Details to WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BENTO ABOUT SECTION -->
+  <section id="about" class="py-16 sm:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+        <div class="max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">About SKN Travel</span>
+          <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-forest-950 mt-2">
+            Rooted in Semiliguda, Built for the Eastern Ghats
+          </h2>
+        </div>
+        <p class="text-slate-600 max-w-md text-sm sm:text-base">
+          Every Koraput journey deserves a well-maintained AC vehicle and a driver who knows every misty ghat bend, waterfall trail, and sunrise viewpoint.
+        </p>
+      </div>
+
+      <!-- Bento Grid -->
+      <div class="grid md:grid-cols-12 gap-5 reveal">
+        <div class="md:col-span-5 rounded-3xl overflow-hidden relative min-h-[300px] shadow-lg">
+          <img src="./images/cars_tree.png" alt="Image">
+          <div class="absolute inset-0 bg-gradient-to-t from-forest-950/90 via-transparent to-transparent"></div>
+          <div class="absolute bottom-5 left-5 right-5 flex items-center gap-3 text-white">
+            <img src="./images/logo.png" alt="logo" class="w-8">
+            <div>
+              <p class="font-bold text-base">SKN Travel &amp; Tours</p>
+              <p class="text-xs text-saffron-400">Semiliguda, Koraput, Odisha</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="md:col-span-7 grid sm:grid-cols-2 gap-5">
+          <div class="soft-card bg-white rounded-3xl p-6 border border-sand-200 flex flex-col justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-saffron-500/15 text-saffron-600 flex items-center justify-center">
+              <i data-lucide="mountain" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-bold text-lg text-forest-950">Ghat-Trained Chauffeurs</h3>
+              <p class="text-sm text-slate-600 mt-1.5">Experienced local drivers comfortable with early-morning fog on Deomali and Kalyamali routes.</p>
+            </div>
+          </div>
+
+          <div class="soft-card bg-forest-900 text-white rounded-3xl p-6 flex flex-col justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <i data-lucide="message-circle" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-bold text-lg">Instant WhatsApp &amp; Call</h3>
+              <p class="text-sm text-slate-300 mt-1.5">No complicated forms — send your trip plan to WhatsApp or call 6370906742 / 8763474778 anytime.</p>
+            </div>
+          </div>
+
+          <div class="soft-card bg-white rounded-3xl p-6 border border-sand-200 flex flex-col justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-forest-900/10 text-forest-900 flex items-center justify-center">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-bold text-lg text-forest-950">24/7 Semiliguda Pickup</h3>
+              <p class="text-sm text-slate-600 mt-1.5">Punctual doorstep, hotel, bus-stand, or railway pickups across Semiliguda, Sunabeda &amp; Koraput.</p>
+            </div>
+          </div>
+
+          <div class="soft-card bg-sand-100 rounded-3xl p-6 border border-sand-200 flex flex-col justify-between">
+            <div class="w-11 h-11 rounded-2xl bg-saffron-500 text-forest-950 flex items-center justify-center">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div class="mt-6">
+              <h3 class="font-bold text-lg text-forest-950">Custom Itineraries</h3>
+              <p class="text-sm text-slate-600 mt-1.5">Combine waterfalls, peaks, and temples at your own pace with zero rush.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE SPOTLIGHT + PACKAGES SECTION -->
+  <section id="packages" class="py-16 sm:py-24 bg-white border-y border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-2xl mx-auto mb-10 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Destination Packages</span>
+        <h2 class="font-editorial text-3xl sm:text-5xl font-bold text-forest-950 mt-2">
+          Curated Koraput Circuits
+        </h2>
+        <p class="text-slate-600 mt-2 text-sm sm:text-base">
+          Select a destination below to preview highlights and book directly via WhatsApp.
+        </p>
+      </div>
+
+      <!-- Destination Tabs -->
+      <div id="v2-pkg-tabs" class="flex flex-wrap justify-center gap-2.5 mb-8 reveal">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Spotlight Feature Card -->
+      <div id="v2-spotlight" class="bg-sand-50 border border-sand-200 rounded-3xl overflow-hidden shadow-xl grid lg:grid-cols-12 items-stretch reveal">
+        <div class="lg:col-span-6 relative min-h-[280px] sm:min-h-[380px]">
+          <img id="spot-img" src="" alt="" class="w-full h-full object-cover" />
+          <span id="spot-badge" class="absolute top-4 left-4 bg-forest-950/90 text-saffron-400 text-xs font-bold px-3.5 py-1.5 rounded-full"></span>
+        </div>
+        <div class="lg:col-span-6 p-7 sm:p-10 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-center gap-3 text-xs font-bold text-saffron-600 uppercase tracking-wider">
+              <span id="spot-dist" class="inline-flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <span></span></span>
+              <span>&bull;</span>
+              <span id="spot-dur"></span>
+            </div>
+            <h3 id="spot-title" class="font-editorial text-3xl sm:text-4xl font-bold text-forest-950"></h3>
+            <p id="spot-desc" class="text-slate-600 leading-relaxed text-sm sm:text-base"></p>
+            <div id="spot-highlights" class="grid sm:grid-cols-2 gap-2.5 pt-2"></div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-sand-200">
+            <button type="button" id="spot-book-btn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-6 py-3.5 rounded-xl transition-all active:scale-95 text-sm">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+              <span>Book This Package on WhatsApp</span>
+            </button>
+            <a href="tel:+916370906742" class="inline-flex items-center gap-2 bg-forest-950 hover:bg-forest-800 text-white font-semibold px-5 py-3.5 rounded-xl transition-colors text-sm">
+              <i data-lucide="phone" class="w-4 h-4 text-saffron-400"></i>
+              <span>Call 6370906742</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET SECTION (DARK EDITORIAL STRIP) -->
+  <section id="fleet" class="py-16 sm:py-24 bg-forest-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-400">Our Fleet</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold mt-2">Well-Maintained AC Vehicles</h2>
+        </div>
+        <p class="text-slate-300 text-sm max-w-md">Pick the right ride for your group size and tap to send your booking straight to WhatsApp.</p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal" id="v2-fleet-grid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- PARALLAX MID-PAGE BANNER -->
+  <section class="relative py-20 sm:py-28 overflow-hidden bg-forest-900 text-white">
+    <div id="v2-mid-bg" class="parallax-layer absolute inset-0 w-full h-[130%] -top-[15%]">
+    <img src="./images/koraput.jpg" alt="" class="w-full">
+      <div class="absolute inset-0 bg-forest-950/65"></div>
+    </div>
+    <canvas id="v2-mid-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <div class="relative z-20 max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-6 reveal">
+      <h2 class="font-editorial text-3xl sm:text-5xl font-bold leading-tight">
+        Ready to Explore Deomali, Kalyamali, Rani Duduma &amp; Gupteswar?
+      </h2>
+      <p class="text-slate-200 text-base sm:text-lg max-w-2xl mx-auto">
+        Message us on WhatsApp or call our Semiliguda desk directly for instant car confirmation.
+      </p>
+      <div class="flex flex-wrap items-center justify-center gap-3.5 pt-2">
+        <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20would%20like%20to%20book%20a%20Koraput%20tour." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-7 py-4 rounded-xl shadow-xl transition-all active:scale-95">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>WhatsApp Booking</span>
+        </a>
+        <a href="tel:+916370906742" class="inline-flex items-center gap-2 bg-saffron-500 hover:bg-saffron-400 text-forest-950 font-bold px-7 py-4 rounded-xl shadow-xl transition-all active:scale-95">
+          <i data-lucide="phone-call" class="w-5 h-5"></i>
+          <span>6370906742</span>
+        </a>
+        <a href="tel:+918763474778" class="inline-flex items-center gap-2 bg-white hover:bg-sand-100 text-forest-950 font-bold px-7 py-4 rounded-xl shadow-xl transition-all active:scale-95">
+          <i data-lucide="phone" class="w-5 h-5 text-saffron-600"></i>
+          <span>8763474778</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALLERY + LIGHTBOX -->
+  <section id="gallery" class="py-16 sm:py-24 bg-sand-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10 reveal">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Visual Journal</span>
+          <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest-950 mt-2">Koraput Through the Windshield</h2>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" data-gal="all" class="v2-gal-btn active px-4 py-2 rounded-xl text-xs font-bold bg-forest-950 text-white">All</button>
+          <button type="button" data-gal="peaks" class="v2-gal-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-sand-200 text-forest-950">Peaks</button>
+          <button type="button" data-gal="waterfalls" class="v2-gal-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-sand-200 text-forest-950">Waterfalls</button>
+          <button type="button" data-gal="valleys" class="v2-gal-btn px-4 py-2 rounded-xl text-xs font-bold bg-white border border-sand-200 text-forest-950">Caves &amp; Valleys</button>
+        </div>
+      </div>
+
+      <div id="v2-gallery-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="py-16 sm:py-24 bg-white border-t border-sand-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-12 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-600">Guest Reviews</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold text-forest-950 mt-2">Trusted by Travelers</h2>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6 reveal" id="v2-testimonials-grid"></div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="py-16 sm:py-24 bg-forest-950 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-5 space-y-6 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron-400">Get In Touch</span>
+        <h2 class="font-editorial text-3xl sm:text-4xl font-bold">Start Your Journey from Semiliguda</h2>
+        <p class="text-slate-300 text-sm sm:text-base">Call us directly or message us on WhatsApp for quick car availability across Koraput.</p>
+
+        <div class="space-y-3.5">
+          <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20would%20like%20to%20book%20a%20car." target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-400/40 transition-colors">
+            <div class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center"><i data-lucide="message-circle" class="w-5 h-5"></i></div>
+              <div>
+                <p class="text-xs text-emerald-200">WhatsApp Booking</p>
+                <p class="font-bold text-base">Chat with SKN Travel</p>
+              </div>
+            </div>
+            <i data-lucide="arrow-up-right" class="w-5 h-5 text-emerald-300"></i>
+          </a>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+            <a href="tel:+916370906742" class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-saffron-500 text-forest-950 flex items-center justify-center"><i data-lucide="phone-call" class="w-5 h-5"></i></div>
+              <div>
+                <p class="text-xs text-slate-400">Primary Phone</p>
+                <p class="font-bold text-base">+91 63709 06742</p>
+              </div>
+            </a>
+            <button type="button" data-copy="6370906742" class="v2-copy-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Copy</button>
+          </div>
+
+          <div class="flex items-center justify-between p-4 rounded-2xl bg-white/5 border border-white/10">
+            <a href="tel:+918763474778" class="flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-white/15 text-saffron-400 flex items-center justify-center"><i data-lucide="phone" class="w-5 h-5"></i></div>
+              <div>
+                <p class="text-xs text-slate-400">24/7 Tour Desk</p>
+                <p class="font-bold text-base">+91 87634 74778</p>
+              </div>
+            </a>
+            <button type="button" data-copy="8763474778" class="v2-copy-btn px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-semibold">Copy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Contact Form -> WhatsApp Redirect -->
+      <div class="lg:col-span-7 bg-sand-50 text-forest-950 rounded-3xl p-6 sm:p-8 shadow-2xl reveal">
+        <h3 class="font-editorial text-2xl font-bold">Send Your Trip Plan to WhatsApp</h3>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">Fill in your details and we will open WhatsApp with your message ready to send.</p>
+        <form id="v2-contact-form" class="mt-5 space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input id="vc-name" type="text" required placeholder="Your Name *" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 text-sm" />
+            <input id="vc-phone" type="tel" required placeholder="10-Digit Mobile Number *" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 text-sm" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <select id="vc-pkg" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 text-sm">
+              <option value="Deomali Peak Sunrise Tour">Deomali Peak Sunrise Tour</option>
+              <option value="Kalyamali Hilltop & Kolab">Kalyamali Hilltop &amp; Kolab</option>
+              <option value="Rani Duduma Waterfall Escape">Rani Duduma Waterfall Escape</option>
+              <option value="Gupteswar Cave & Sabari Valley">Gupteswar Cave &amp; Sabari Valley</option>
+              <option value="Complete Koraput Circuit">Complete Koraput Circuit</option>
+            </select>
+            <input id="vc-date" type="date" class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 text-sm" />
+          </div>
+          <textarea id="vc-notes" rows="3" placeholder="Pickup location in Semiliguda, number of guests, or special requests..." class="w-full px-4 py-3 rounded-xl bg-white border border-sand-200 text-sm"></textarea>
+          <div id="vc-err" class="hidden text-xs font-semibold text-red-700 bg-red-100 rounded-xl px-4 py-2.5"></div>
+          <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3.5 rounded-xl transition-all active:scale-95 flex items-center justify-center gap-2">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            <span>Continue to WhatsApp</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-forest-950 text-slate-400 py-8 border-t border-white/10 text-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-semibold text-white">SKN Travel &bull; Semiliguda, Koraput, Odisha</p>
+      <div class="flex items-center gap-5">
+        <a href="https://wa.me/916370906742" target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:underline">WhatsApp</a>
+        <a href="tel:+916370906742" class="text-saffron-400 hover:underline">6370906742</a>
+        <a href="tel:+918763474778" class="text-saffron-400 hover:underline">8763474778</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP + CALL + SCROLL TOP -->
+  <div class="fixed bottom-5 right-5 z-30 flex flex-col gap-2.5">
+    <button type="button" id="v2-top-btn" aria-label="Scroll to top" class="hidden w-11 h-11 rounded-full bg-white text-forest-950 shadow-lg border border-sand-200 items-center justify-center">
+      <i data-lucide="arrow-up" class="w-5 h-5"></i>
+    </button>
+    <a href="https://wa.me/916370906742?text=Hi%20SKN%20Travel%2C%20I%20want%20to%20book%20a%20car." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="p-3.5 rounded-full bg-emerald-600 hover:bg-emerald-500 text-white shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+      <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+    <a href="tel:+916370906742" aria-label="Call SKN Travel" class="p-3.5 rounded-full bg-saffron-500 hover:bg-saffron-400 text-forest-950 shadow-xl flex items-center justify-center transition-transform hover:scale-105">
+      <i data-lucide="phone-call" class="w-6 h-6"></i>
+    </a>
+  </div>
+
+  <!-- BOOKING MODAL -->
+  <div id="v2-booking-modal" class="modal-backdrop fixed inset-0 z-50 bg-forest-950/80 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="v2-modal-title">
+    <div class="modal-panel bg-sand-50 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative">
+      <button type="button" id="v2-close-modal" aria-label="Close modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-sand-200/70 hover:bg-sand-200 flex items-center justify-center text-forest-950">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+      <h3 id="v2-modal-title" class="font-editorial text-2xl font-bold text-forest-950 mb-1">Book via WhatsApp</h3>
+      <p class="text-xs text-slate-600 mb-5">Enter your details to open a pre-filled WhatsApp booking chat.</p>
+
+      <form id="v2-modal-form" class="space-y-3.5" novalidate>
+        <input id="vm-pkg" type="text" readonly class="w-full px-3.5 py-2.5 rounded-xl bg-sand-100 border border-sand-200 text-sm font-bold text-forest-950" />
+        <div class="grid grid-cols-2 gap-3">
+          <select id="vm-car" class="w-full px-3 py-2.5 rounded-xl bg-white border border-sand-200 text-sm">
+            <option value="AC Sedan">AC Sedan</option>
+            <option value="AC SUV (Ertiga/Bolero)">AC SUV (Ertiga/Bolero)</option>
+            <option value="Innova Crysta">Innova Crysta</option>
+            <option value="Tempo Traveller">Tempo Traveller</option>
+          </select>
+          <input id="vm-date" type="date" required class="w-full px-3 py-2.5 rounded-xl bg-white border border-sand-200 text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <input id="vm-name" type="text" required placeholder="Your Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand-200 text-sm" />
+          <input id="vm-phone" type="tel" required placeholder="Mobile No. *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-sand-200 text-sm" />
+        </div>
+        <div id="vm-err" class="hidden text-xs font-semibold text-red-700 bg-red-100 rounded-xl px-3 py-2"></div>
+        <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl inline-flex items-center justify-center gap-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Send Booking on WhatsApp</span>
+        </button>
+      </form>
+
+      <div id="vm-success" class="hidden text-center py-4 space-y-4">
+        <div class="w-14 h-14 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto">
+          <i data-lucide="check-circle-2" class="w-8 h-8"></i>
+        </div>
+        <h4 class="font-editorial text-2xl font-bold text-forest-950">WhatsApp Booking Ready</h4>
+        <p id="vm-success-text" class="text-sm text-slate-600"></p>
+        <a id="vm-wa-link" href="https://wa.me/916370906742" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Open WhatsApp Chat</span>
+        </a>
+        <div class="flex justify-center gap-3 pt-1">
+          <a href="tel:+916370906742" class="text-xs font-bold px-4 py-2 rounded-xl bg-forest-950 text-white">Call 6370906742</a>
+          <a href="tel:+918763474778" class="text-xs font-bold px-4 py-2 rounded-xl bg-saffron-500 text-forest-950">Call 8763474778</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div id="v2-lightbox" class="modal-backdrop fixed inset-0 z-50 bg-forest-950/90 backdrop-blur-md flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-label="Gallery Lightbox">
+    <button type="button" id="vlb-close" aria-label="Close" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/10 text-white flex items-center justify-center"><i data-lucide="x" class="w-6 h-6"></i></button>
+    <button type="button" id="vlb-prev" aria-label="Previous" class="absolute left-4 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+    <div class="max-w-4xl text-center space-y-3">
+      <img id="vlb-img" src="" alt="" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl object-contain" />
+      <p id="vlb-cap" class="text-white font-semibold text-sm"></p>
+    </div>
+    <button type="button" id="vlb-next" aria-label="Next" class="absolute right-4 w-11 h-11 rounded-full bg-white/10 text-white flex items-center justify-center"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast-v2" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 opacity-0 pointer-events-none translate-y-4">
+    <div class="bg-forest-950 text-white border border-saffron-400/40 px-5 py-3 rounded-2xl shadow-2xl text-sm font-semibold flex items-center gap-2">
+      <i data-lucide="check-circle" class="w-4 h-4 text-saffron-400"></i>
+      <span id="toast-v2-text">Done</span>
+    </div>
+  </div>
+
+  
+  <script src="./script.js" />
+</body>
+</html>
